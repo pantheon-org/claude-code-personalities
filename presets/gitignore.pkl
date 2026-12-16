@@ -20,7 +20,6 @@ function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFil
     [".gitignore"] = new GenFiles.GenFile { content = ##"""
 node_modules/
 bun.lock
-mise.lock
 *.local
 dist/
 .env

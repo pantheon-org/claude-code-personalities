@@ -1,6 +1,5 @@
 node_modules/
 bun.lock
-mise.lock
 *.local
 dist/
 .env
