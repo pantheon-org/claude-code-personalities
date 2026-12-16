@@ -1,0 +1,30 @@
+{
+  "name": "pantheon-scaffold",
+  "packageUri": "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2",
+  "version": "0.5.2",
+  "packageZipUrl": "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2.zip",
+  "packageZipChecksums": {
+    "sha256": "51071593545d5dec1c620eb7e5e7a7a12f5cfe5ddf290d01a2547748e52a91d1"
+  },
+  "dependencies": {},
+  "sourceCode": "https://github.com/pantheon-org/pantheon-scaffold",
+  "license": "MIT",
+  "authors": [
+    "thoroc <2297889+thoroc@users.noreply.github.com>"
+  ],
+  "issueTracker": "https://github.com/pantheon-org/pantheon-scaffold/issues",
+  "description": "Shared scaffold for the Pantheon repositories, rendered from one scaffold.pkl per repository.",
+  "annotations": [
+    {
+      "type": "PObject",
+      "classInfo": {
+        "moduleName": "pkl.base",
+        "class": "ModuleInfo",
+        "moduleUri": "pkl:base"
+      },
+      "properties": {
+        "minPklVersion": "0.32.0"
+      }
+    }
+  ]
+}

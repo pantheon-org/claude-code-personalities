@@ -1,0 +1,43 @@
+name: Enhancement or gap
+description: A missing capability, or a gap in what the package or the runner does.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The body carries its own proof. Every claim gets a path and, where a line is
+        the proof, the line quoted rather than paraphrased. Say what is here instead.
+  - type: textarea
+    id: gap
+    attributes:
+      label: Gap
+      description: What is missing or wrong, and the consequence. Name the failure, not the missing file.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The paths, line numbers, quoted lines and commits that show it, and what is here instead.
+      placeholder: |
+        - this repository at abc1234: path/to/file:12, which says "..."
+        - the consumer at def5678: path/to/file:34, which has no such check
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed change
+      description: What to build, in enough detail to estimate. Then the cost, and what it deliberately does not do.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checkbox list that decides when the issue can be closed.
+      placeholder: |
+        - [ ] The check fails on the case above
+        - [ ] A test covers the success path and the failure path
+    validations:
+      required: false

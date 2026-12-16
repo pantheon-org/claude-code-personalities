@@ -1,0 +1,41 @@
+# Pull requests are squash-merged, so the title becomes the commit message on
+# main and is what release-please parses to pick the version bump and write
+# the changelog. A malformed title produces a wrong bump or no release at all,
+# silently.
+#
+# The allowed types are copied into the regex below from .github/commit-types.txt.
+# The copy is deliberate: this runs on pull_request, which needs no token and no
+# checkout, so it reads only the event payload. GitHub blocks pull_request_target
+# on public repositories by default; set options.conventionalCommitsEvent to
+# pull_request_target to use it. .github/scripts/check-commit-types.sh fails if
+# the copy drifts, and the Commit Types workflow runs that check on pull requests.
+name: Conventional Commit Title
+'on':
+  pull_request:
+    types:
+    - opened
+    - edited
+    - reopened
+    - synchronize
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  title:
+    name: Conventional Commit Title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Check the pull request title
+      run: |
+        pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([[:alnum:]][[:alnum:]./_-]*\))?!?: [[:lower:]](.*[[:graph:]])?$'
+        if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+          echo "::error title=Invalid pull request title::The title does not match the required format."
+          printf 'Received title: %q\n' "$PR_TITLE"
+          echo "Use: <type>[optional scope][optional !]: <summary starting lowercase>"
+          echo "Types: build chore ci docs feat fix perf refactor revert style test"
+          exit 1
+        fi
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}

@@ -1,0 +1,3 @@
+# Names that ctxharness scan reads as paths in the agent docs, but that are not paths in this repository: a glob, a file extension, a
+# gitignored folder, a file of another repository. One name per line, exactly as it appears between backticks in the doc; # starts a comment.
+# Read by the agent-docs workflow (.github/scripts/ctxharness-report.sh). Seeded once by pantheon-scaffold: this file belongs to the repository.

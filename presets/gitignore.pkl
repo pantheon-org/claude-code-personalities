@@ -1,0 +1,45 @@
+// Written by `pantheon-scaffold migrate` from .gitignore, which differed from the Builtin.
+// The whole file, kept as it was. It does not follow the Builtin when the package changes.
+// What differed when this was written:
+//       line 2 on disk:  bun.lock
+//       line 2 rendered: dist/
+//       line 3 on disk:  mise.lock
+//       line 3 rendered: coverage/
+//       line 4 on disk:  *.local
+//       line 4 rendered: .context/
+//       line 5 on disk:  dist/
+//       line 5 rendered: .pkl-gen/cache/
+//       line 6 on disk:  .env
+//       line 6 rendered: .rumdl_cache/
+//       line 7 on disk:  .env.keys
+//       line 7 rendered: 
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2::sha256:abcc9ed01e4bb4dbf4c2bf9d56bdb54189b52e1a601aa0f11124e23a1dd74a04#/GenFiles.pkl"
+
+function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  (files) {
+    [".gitignore"] = new GenFiles.GenFile { content = ##"""
+node_modules/
+bun.lock
+mise.lock
+*.local
+dist/
+.env
+.env.keys
+skills-lock.json
+.claude/skills/
+!.agents/
+.agents/skills/
+# aislop writes both committed config and generated state here. The directory is
+# un-ignored first because a machine-wide ~/.gitignore excludes it, and git will
+# not descend into an excluded directory to re-include anything inside it.
+!.aislop/
+.aislop/*
+!.aislop/config.yml
+!.aislop/rules.yml
+hk.local.pkl
+!mise.toml
+!AGENTS.md
+!CLAUDE.md
+
+"""## }
+  }

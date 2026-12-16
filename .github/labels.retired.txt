@@ -1,0 +1,14 @@
+# Labels this package retired. sync-labels.sh deletes each one it finds, and ignores one that is
+# already gone, so a repository stops advertising a second place to record the same fact.
+# The kind of an issue is its type (Bug, Feature, Spike, Documentation, Question, Task); its
+# priority and effort are the Priority and Effort issue fields.
+bug
+enhancement
+documentation
+question
+priority: now
+priority: next
+priority: later
+effort: small
+effort: half-day
+effort: days

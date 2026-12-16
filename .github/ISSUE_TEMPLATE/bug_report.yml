@@ -1,0 +1,64 @@
+name: Bug report
+description: Something the runner or the package does is broken.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues before filing a new one. A bug is something that
+        should work and does not; a gap or a missing capability is an enhancement.
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What is broken
+      description: The failure and its consequence, in two or three sentences.
+      placeholder: The runner refuses to render a config that rendered before.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that shows it, with the exact command.
+      placeholder: |
+        1. Run `mise x -- pantheon-scaffold render scaffold.pkl`
+        2. Observe the exit code and the message
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: The output, exit code or error text, quoted rather than paraphrased.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `pantheon-scaffold latest`, or the release tag.
+      placeholder: 0.6.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: The operating system, the architecture and the version of the language runtime or toolchain.
+      placeholder: macOS 15.7 arm64, the runtime or toolchain version
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The line that proves it, a log, or the URL of a failing run.
+    validations:
+      required: false

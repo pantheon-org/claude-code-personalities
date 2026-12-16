@@ -1,0 +1,32 @@
+// Written by `pantheon-scaffold init`. From here on `pantheon-scaffold upgrade` edits the amends line and the imports of the package, and everything else is yours.
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2::sha256:abcc9ed01e4bb4dbf4c2bf9d56bdb54189b52e1a601aa0f11124e23a1dd74a04#/Config.pkl"
+
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2::sha256:abcc9ed01e4bb4dbf4c2bf9d56bdb54189b52e1a601aa0f11124e23a1dd74a04#/Builtins.pkl"
+import "presets/gitignore.pkl" as preset0
+import "presets/plumber.pkl" as preset1
+import "presets/renovate.pkl" as preset2
+
+options {
+  ecosystem = "typescript"
+  runnerVersion = "0.5.2"
+  skills = false
+  binary = false
+}
+
+presets {
+  "presets/gitignore.pkl"
+  "presets/plumber.pkl"
+  "presets/renovate.pkl"
+}
+
+workflows { ...Builtins.standardWorkflows(options) }
+
+local standard = new Mapping {
+  ...Builtins.standardFiles(options)
+  ...Builtins.baseFiles(options)
+  ...Builtins.toolingFiles(options)
+  ...Builtins.miseFiles(options)
+  ...Builtins.hkFiles(options)
+}
+
+files = preset2.apply(preset1.apply(preset0.apply(standard)))

@@ -1,0 +1,25 @@
+name: Question
+description: Ask how something works. A bug or a change request belongs in another form.
+type: Question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you need to know, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What you are trying to do, and the command, file or page you are working with.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: The pages you read and the commands you ran, so an answer does not repeat them.
+    validations:
+      required: false
