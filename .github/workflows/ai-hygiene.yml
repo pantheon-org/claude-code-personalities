@@ -93,6 +93,7 @@ jobs:
       # status vars so the report still renders if a check step never ran.
       - name: Compose report
         run: |
+          # inline-ok: builds one report body from step outputs; it only means something in this job
           {
             echo "<!-- ai-hygiene-report -->"
             echo "## AI hygiene report"
@@ -143,6 +144,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          # inline-ok: a retry wrapper around the one comment call; it has no use outside this step
           retry() {
             for attempt in 1 2 3; do
               if "$@"; then
