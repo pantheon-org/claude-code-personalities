@@ -215,16 +215,19 @@ url = "https://nodejs.org/dist/v20.20.2/node-v20.20.2-darwin-arm64.tar.gz"
 
 [[tools."npm:aislop"]]
 version = "0.18.0"
+aube = { path = ".mise/locks/npm-aislop/0.18.0", digest = "sha256:2c1992fe92b48c9c59221f29a8fa6389cc698a87d8204e48ed43cac186881544" }
 backend = "npm:aislop"
 specifiers = ["0.18.0"]
 
 [[tools."npm:ctxharness"]]
 version = "0.4.6"
+aube = { path = ".mise/locks/npm-ctxharness/0.4.6", digest = "sha256:18490b107e81f9764c75ebf63ce09b43b632ed57282779dadf767e646cbbcb8e" }
 backend = "npm:ctxharness"
 specifiers = ["0.4.6"]
 
 [[tools."npm:markdownlint-cli"]]
 version = "0.49.1"
+aube = { path = ".mise/locks/npm-markdownlint-cli/0.49.1", digest = "sha256:f6f03d3db0dcffd8c9adf8762d96be92fd58e76eb9f9ef9eabc5d55f6de31b3f" }
 backend = "npm:markdownlint-cli"
 specifiers = ["0.49.1"]
 
