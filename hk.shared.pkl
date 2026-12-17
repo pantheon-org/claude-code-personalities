@@ -7,10 +7,15 @@ import "package://github.com/jdx/hk/releases/download/v1.49.0/hk@1.49.0#/Config.
 
 /// The steps of the pre-commit hook and of `hk check` and `hk fix`: fast, staged files only. `check` verifies, `fix` mutates.
 function preCommit(): Mapping<String, hk.Step> = new Mapping<String, hk.Step> {
-    ["rumdl"] {
+    ["markdownlint"] {
         glob = List("*.md")
-        check = "rumdl check --config .rumdl.toml {{files}}"
-        fix = "rumdl check --fix --config .rumdl.toml {{files}}"
+        check = "markdownlint-cli2 {{files}}"
+        fix = "markdownlint-cli2 --fix {{files}}"
+    }
+    ["biome"] {
+        glob = List("*.js", "*.jsx", "*.ts", "*.tsx", "*.mjs", "*.cjs", "*.json", "*.jsonc")
+        check = "biome check {{files}}"
+        fix = "biome check --write {{files}}"
     }
     ["yamllint"] {
         glob = List("*.yml", "*.yaml")
@@ -21,6 +26,11 @@ function preCommit(): Mapping<String, hk.Step> = new Mapping<String, hk.Step> {
         glob = List("*.sh")
         shell = "sh -c"
         check = "command -v shellcheck >/dev/null 2>&1 && shellcheck {{files}}"
+    }
+    // A staged file under a cache or dependency folder (the list is in the script) fails the commit. The workflow
+    // no-cache-files.yml runs the same script on every tracked file; a deletion being committed is not checked.
+    ["no-cache-files"] {
+        check = "bash .github/scripts/check-no-cache-files.sh {{files}}"
     }
     // Catches workflow mistakes yamllint cannot: unknown keys, bad expressions,
     // `needs:` references, and shell problems inside `run:` blocks. Scoped to
@@ -36,4 +46,9 @@ function preCommit(): Mapping<String, hk.Step> = new Mapping<String, hk.Step> {
 
 /// The steps of the pre-push hook.
 function prePush(): Mapping<String, hk.Step> = new Mapping<String, hk.Step> {
+    // CI tests the pull request merged with main; this hook tests the branch alone. When origin/main changed a file the branch also
+    // changes, the push is refused with the files and `git merge origin/main`. Silent offline, on main and when main is an ancestor.
+    ["branch-skew"] {
+        check = "bash .github/scripts/check-branch-skew.sh"
+    }
 }

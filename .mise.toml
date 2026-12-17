@@ -18,13 +18,14 @@ pkl = "latest"
 yq = "latest"
 jq = "latest"
 shellcheck = "latest"
-# rumdl is pre-1.0, so a minor bump can add rules and change what the lint gate
-# reports. Pinned exactly (unlike the other linters), bumped on purpose.
-rumdl = "0.3.10"
+# Lints the Markdown; the repository owns its markdownlint configuration. Pinned in the scaffold package (Tools.pkl).
+"npm:markdownlint-cli2" = "0.24.2"
+# Checks and formats JavaScript, TypeScript and JSON; the repository owns biome.json. Pinned in the scaffold package (Tools.pkl).
+biome = "2.5.8"
 # Lints skill frontmatter and agent files. Pinned in the scaffold package (Tools.pkl).
 "github:agent-sh/agnix" = "0.56.6"
 # The scaffold runner, released together with the package that rendered this file.
-"github:pantheon-org/pantheon-scaffold" = "0.5.2"
+"github:pantheon-org/pantheon-scaffold" = "0.6.0"
 
 [settings]
 # Refuse tool releases younger than a week when resolving versions.

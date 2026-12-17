@@ -105,26 +105,26 @@ url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/615860121
 provenance = "github-attestations"
 
 [[tools."github:pantheon-org/pantheon-scaffold"]]
-version = "0.5.2"
+version = "0.6.0"
 backend = "github:pantheon-org/pantheon-scaffold"
-specifiers = ["0.5.2"]
+specifiers = ["0.6.0"]
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-arm64"]
-checksum = "sha256:9e02ae3c9b688c399e8197d5709fc152c31bb28c1eb14bcf184ad43d7cb8d201"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold-linux-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/880799391"
+checksum = "sha256:886cd3445e8ed6e4b9c864fe2d4af2a0b77cb9d187c3212a07a23cf6994c1bd4"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold-linux-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/897274706"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-x64"]
-checksum = "sha256:dbdc0e23fcb7862677dc620c6829f6fddf16bce4042c5e7e4e1e18bd859cef72"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold-linux-x64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/880799394"
+checksum = "sha256:e220e57a7ca1298c54fd4aad890fe051efef1e7e0a9982a76ac9a6c1cfbd951b"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold-linux-x64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/897274715"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.macos-arm64"]
-checksum = "sha256:9dda0d225a49f6c0638ab48e93067074cc9738b1d31eeceffebcc8db42de8014"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold-darwin-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/880799384"
+checksum = "sha256:daedd489a9b8c73165520999284d3591f36cae326892d217e37c5f4e03fba43c"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold-darwin-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/897274718"
 provenance = "github-attestations"
 
 [[tools.hk]]
@@ -231,6 +231,12 @@ aube = { path = ".mise/locks/npm-markdownlint-cli/0.49.1", digest = "sha256:f6f0
 backend = "npm:markdownlint-cli"
 specifiers = ["0.49.1"]
 
+[[tools."npm:markdownlint-cli2"]]
+version = "0.24.2"
+aube = { path = ".mise/locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:811e6474b6f9928aeaedbd6defddeb899e490008d0711d88368cdf310ec51192" }
+backend = "npm:markdownlint-cli2"
+specifiers = ["0.24.2"]
+
 [[tools.pkl]]
 version = "0.33.1"
 backend = "aqua:apple/pkl"
@@ -253,29 +259,6 @@ checksum = "sha256:6f93ddf6524a5771bd4b6ebde11010c6dfee8e3a8906ffebaa8f52f8a0ba1
 checksum_source = "mise-versions"
 url = "https://github.com/apple/pkl/releases/download/0.33.1/pkl-macos-aarch64"
 url_api = "https://api.github.com/repos/apple/pkl/releases/assets/764390310"
-
-[[tools.rumdl]]
-version = "0.3.10"
-backend = "aqua:rvben/rumdl"
-specifiers = ["0.3.10"]
-
-[tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:6a2024ebd2841034e311e6447196a1a669ba089f1949fd3ae444305edd4b66c7"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471375"
-provenance = "github-attestations"
-
-[tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:21d03418add1dee37337fab0efd956db6797454c28626978d104219b946616fd"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471374"
-provenance = "github-attestations"
-
-[tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:cc4980510625d9e676aa54608f0fdb3f50a157b7791cf4cef64994b11646bbe5"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471385"
-provenance = "github-attestations"
 
 [[tools.shellcheck]]
 version = "0.12.0"

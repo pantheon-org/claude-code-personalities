@@ -39,6 +39,36 @@ body:
       description: The output, exit code or error text, quoted rather than paraphrased.
     validations:
       required: true
+  - type: textarea
+    id: consumer-impact
+    attributes:
+      label: Consumer impact
+      description: >-
+        Whether the change reaches anyone outside this repository (its users, or repositories that
+        consume what it ships), and if it does, how it is enforced, how someone on the old behaviour
+        is warned, and how they migrate. Write None and the reason when it reaches nobody.
+      placeholder: |
+        None: this repository's own tests only.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checkbox list of binary, testable criteria that decides when the issue can be closed.
+      placeholder: |
+        - [ ] The failure no longer reproduces
+        - [ ] A test covers the failure and the fix
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Conditions of satisfaction
+      description: One sentence naming the observable outcome, plus only the issue-specific gates beyond the repository's standing rules.
+      placeholder: The outcome is visible end to end; the issue-specific gate is ...
+    validations:
+      required: true
   - type: input
     id: version
     attributes:

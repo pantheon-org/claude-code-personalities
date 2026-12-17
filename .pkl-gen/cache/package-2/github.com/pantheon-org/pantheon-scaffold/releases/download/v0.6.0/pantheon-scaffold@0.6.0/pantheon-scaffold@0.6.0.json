@@ -1,10 +1,10 @@
 {
   "name": "pantheon-scaffold",
-  "packageUri": "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2",
-  "version": "0.5.2",
-  "packageZipUrl": "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.5.2/pantheon-scaffold@0.5.2.zip",
+  "packageUri": "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0",
+  "version": "0.6.0",
+  "packageZipUrl": "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0.zip",
   "packageZipChecksums": {
-    "sha256": "51071593545d5dec1c620eb7e5e7a7a12f5cfe5ddf290d01a2547748e52a91d1"
+    "sha256": "170b0b1b9ef0c6583077b78e4385265f21b20221b936cb7bf2ca1c5aa70fb88f"
   },
   "dependencies": {},
   "sourceCode": "https://github.com/pantheon-org/pantheon-scaffold",

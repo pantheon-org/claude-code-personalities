@@ -1,0 +1,38 @@
+# Rule: a cache or dependency folder (the build, package manager and tool caches on the
+# cache_dirs line of .github/scripts/check-no-cache-files.sh) must not be committed.
+# A tool writes them, so they belong in .gitignore; once committed they stay in the
+# history for good. .gitignore does not stop `git add -f`, a commit from the web
+# editor or a bot, so this job reads every tracked file. The hk pre-commit step runs
+# the same script on the staged files, so the hook and CI give the same answer.
+#
+# No path filter, so the check always reports a conclusion; also runs on push to
+# main as a post-merge safety net. Deterministic and offline. Leave it out with
+# options.without { "no-cache-files" } in scaffold.pkl.
+name: No Cache Files
+'on':
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    - reopened
+    branches:
+    - main
+  push:
+    branches:
+    - main
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  no-cache-files:
+    name: No Cache Files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Check no cache folder is tracked
+      run: bash .github/scripts/check-no-cache-files.sh --tracked

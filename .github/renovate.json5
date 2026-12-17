@@ -38,13 +38,25 @@
         ".github/workflows/conventional-commits.yml",
         ".github/workflows/release-please.yml",
         ".github/workflows/zizmor.yml",
+        ".github/workflows/scorecard.yml",
         ".github/workflows/agnix.yml",
         ".github/workflows/aislop.yml",
         ".github/workflows/pr-agent.yml",
         ".github/workflows/inline-scripts.yml",
+        ".github/workflows/no-cache-files.yml",
         ".github/workflows/scaffold-check.yml",
         ".github/workflows/upgrade-scaffold.yml",
         ".mise.toml"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Archived material and test fixtures are not product dependencies: Renovate leaves them alone.",
+      "matchFileNames": [
+        "archive/**",
+        "**/fixtures/**",
+        "**/__fixtures__/**",
+        "**/testdata/**"
       ],
       "enabled": false
     },

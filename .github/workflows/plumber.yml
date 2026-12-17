@@ -50,7 +50,7 @@ jobs:
       with:
         persist-credentials: false
     - id: plumber
-      uses: getplumber/plumber@e18ebae58440cee6258b2d0b4cd079047d640c62 # v0.7.29
+      uses: getplumber/plumber@35d38449efa72a2192dc82fb9ff1fff9b169fd17 # v0.7.37
       continue-on-error: true
       with:
         soft-fail: 'true'

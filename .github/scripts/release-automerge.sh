@@ -11,6 +11,14 @@
 # A repository whose main has no required checks does not stop the merge of a release PR whose checks are pending or red, so this
 # script gates it itself: it waits for the checks to be reported, watches them, and merges only when every one passed.
 #
+# A release PR changes only the files release-please writes, so the script also refuses to merge one that changes anything else: a
+# mistake or a compromise would otherwise merge unreviewed under the App token (#348). The allowed set is read from the repository's
+# own release-please-config.json, in the checkout of main the workflow makes, not from the pull request: the manifest, each package's
+# changelog and extra files, and the version files of its release type. Only `simple` (version.txt, or its version-file) is built in;
+# the workflow passes the files of any other type the repository uses in RELEASE_TYPE_FILES, a JSON object from a release type to the
+# files it writes, relative to the package. A type that is neither fails the run rather than guess.
+# Env: RELEASE_CONFIG (default release-please-config.json), RELEASE_MANIFEST (default .release-please-manifest.json), RELEASE_TYPE_FILES.
+#
 # A release PR whose branch is behind main is rebased and merged in the same run, not left to the next one: the schedule is weekly,
 # so a deferred merge is a week away (#341). The checks of the rebased head are the ones the wait below watches.
 
@@ -78,6 +86,62 @@ if ! checks --watch --fail-fast --interval "$interval"; then
   echo "::error::PR #$number has a failing check; not merging."
   echo "- PR #$number: a check failed; not merged." >> "$GITHUB_STEP_SUMMARY"
   exit 1
+fi
+
+config="${RELEASE_CONFIG:-release-please-config.json}"
+manifest="${RELEASE_MANIFEST:-.release-please-manifest.json}"
+type_files="${RELEASE_TYPE_FILES:-}"
+[ -n "$type_files" ] || type_files='{}'
+
+# One path per line. A path that starts with / is relative to the repository root, any other to the package; "." is the root.
+allowed_files() {
+  jq -r --arg manifest "$manifest" --argjson types "$type_files" '
+    def under($pkg; $file):
+      if ($file | startswith("/")) then $file[1:] elif $pkg == "." then $file else "\($pkg)/\($file)" end;
+    . as $c
+    | $manifest,
+      (($c.packages // {}) | to_entries[] | .key as $pkg | .value as $p
+        | ($p["release-type"] // $c["release-type"] // "node") as $type
+        | under($pkg; $p["changelog-path"] // $c["changelog-path"] // "CHANGELOG.md"),
+          (($p["extra-files"] // $c["extra-files"] // [])[] | under($pkg; if type == "string" then . else .path end)),
+          (if $type == "simple" then under($pkg; $p["version-file"] // $c["version-file"] // "version.txt")
+           elif $types[$type] then ($types[$type][] | under($pkg; .))
+           else error("release-type \($type) is not one this check knows the files of: simple\($types | keys | map(", " + .) | join(""))") end))
+  ' "$config"
+}
+
+refuse() {
+  echo "- PR #$number: $1; not merged." >> "$GITHUB_STEP_SUMMARY"
+  exit 1
+}
+
+if ! allowed="$(allowed_files)"; then
+  echo "::error::Cannot read $config, so the files a release PR may change are unknown; not merging PR #$number."
+  refuse "the release files are unknown"
+fi
+
+# --json files lists at most 100 files, so a list of exactly 100 may be cut off and is not read as complete.
+files="$(gh pr view "$number" --repo "$GH_REPO" --json files --jq '.files[].path')"
+count="$(grep -c . <<<"$files" || true)"
+if [ "$count" -eq 0 ]; then
+  echo "::error::PR #$number: GitHub listed no changed files; not merging."
+  refuse "no changed files listed"
+fi
+if [ "$count" -ge 100 ]; then
+  echo "::error::PR #$number: GitHub listed $count changed files, the most it lists, so the list may be cut off; not merging."
+  refuse "too many changed files to check"
+fi
+
+outside=0
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
+  if ! grep -qxF -- "$file" <<<"$allowed"; then
+    echo "::error::PR #$number changes $file, which a release pull request may not change."
+    outside=1
+  fi
+done <<<"$files"
+if [ "$outside" -ne 0 ]; then
+  refuse "changes files outside the release files"
 fi
 
 gh pr merge "$number" --repo "$GH_REPO" --squash --delete-branch
