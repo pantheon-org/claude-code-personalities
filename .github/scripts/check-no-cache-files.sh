@@ -27,7 +27,7 @@
 
 set -uo pipefail
 
-cache_dirs="node_modules dist coverage .cache .pkl-gen/cache .rumdl_cache"
+cache_dirs="node_modules coverage .cache .pkl-gen/cache .rumdl_cache"
 
 root=""
 tracked=0

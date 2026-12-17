@@ -2,6 +2,7 @@
 amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0::sha256:d54c3aa835d8cba0b0bd737fda52c5ba1597a495d68d7c51adadc70772421091#/Config.pkl"
 
 import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0::sha256:d54c3aa835d8cba0b0bd737fda52c5ba1597a495d68d7c51adadc70772421091#/Builtins.pkl"
+import "presets/cache-dirs.pkl" as preset3
 import "presets/gitignore.pkl" as preset0
 import "presets/plumber.pkl" as preset1
 import "presets/renovate.pkl" as preset2
@@ -16,6 +17,7 @@ options {
 }
 
 presets {
+  "presets/cache-dirs.pkl"
   "presets/gitignore.pkl"
   "presets/plumber.pkl"
   "presets/renovate.pkl"
@@ -31,4 +33,4 @@ local standard = new Mapping {
   ...Builtins.hkFiles(options)
 }
 
-files = preset2.apply(preset1.apply(preset0.apply(standard)))
+files = preset3.apply(preset2.apply(preset1.apply(preset0.apply(standard))))

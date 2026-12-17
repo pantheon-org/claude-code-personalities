@@ -104,7 +104,7 @@
     },
     ".github/scripts/check-no-cache-files.sh": {
       "class": "owned",
-      "hash": "082177e6413583473620c148e880b6de362e64187cb333e089e6e2b739f05cf4"
+      "hash": "1606392656947114b3000be4b2f71a9d4c9963cc038dd756aa0cfb8152b397e3"
     },
     ".github/scripts/ctxharness-report.sh": {
       "class": "owned",
@@ -239,6 +239,7 @@
     }
   },
   "presets": {
+    "presets/cache-dirs.pkl": "86d8f4bacc36d29383fecc997e86d6857921880bbd4b126873c3499b319e8372",
     "presets/gitignore.pkl": "3f8a706a8c7d5faef3cddbb2b3d65b5208be26baaec573eb71dc4788da872625",
     "presets/plumber.pkl": "5eb6b997511ce74ca4a9a8c3073524c9d518b12f0762c27a8963c9452fd56746",
     "presets/renovate.pkl": "ba9d4328027b3715a9847a7f50c8afce383d19b4d628d6c634e2959290b91a99"
