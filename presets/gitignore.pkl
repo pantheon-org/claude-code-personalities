@@ -39,6 +39,8 @@ hk.local.pkl
 !mise.toml
 !AGENTS.md
 !CLAUDE.md
+.pkl-gen/cache/
+.rumdl_cache/
 
 """## }
   }

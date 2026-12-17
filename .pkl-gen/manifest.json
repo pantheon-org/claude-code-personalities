@@ -196,7 +196,7 @@
     },
     ".gitignore": {
       "class": "owned",
-      "hash": "d5507cd13b5d87eafb7792fdffbe48c88786165774a5daf93d0f2ff2151a7dfa"
+      "hash": "f36b53237481701d36f168b473db634cfa0e011cc49d7938921e5e4e00534e91"
     },
     ".mise.toml": {
       "class": "owned",
@@ -239,7 +239,7 @@
     }
   },
   "presets": {
-    "presets/gitignore.pkl": "d5ce23f26e7d864e24c24c8369957fd4668b0f4a86233be96b445950dc85be83",
+    "presets/gitignore.pkl": "3f8a706a8c7d5faef3cddbb2b3d65b5208be26baaec573eb71dc4788da872625",
     "presets/plumber.pkl": "5eb6b997511ce74ca4a9a8c3073524c9d518b12f0762c27a8963c9452fd56746",
     "presets/renovate.pkl": "ba9d4328027b3715a9847a7f50c8afce383d19b4d628d6c634e2959290b91a99"
   }
