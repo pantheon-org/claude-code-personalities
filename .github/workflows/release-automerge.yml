@@ -4,7 +4,8 @@
 # the repository variable RELEASE_AUTOMERGE_SCHEDULE is set to true: then the
 # Monday schedule merges the release PR when there is one, which is only when there are
 # releasable commits. A scheduled run with the variable off ends with a notice in the
-# run summary and merges nothing. Needs the secret GH_APP_PRIVATE_KEY.
+# run summary and merges nothing. It refuses to merge while the latest ci run on main
+# is not green. Needs the secret GH_APP_PRIVATE_KEY.
 name: Release Auto-merge
 'on':
   schedule:
@@ -24,6 +25,7 @@ jobs:
       checks: read
       statuses: read
       pull-requests: read
+      actions: read
     timeout-minutes: 30
     steps:
     - name: Decide whether to run

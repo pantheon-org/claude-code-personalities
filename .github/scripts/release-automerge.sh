@@ -5,11 +5,14 @@
 # Squash-merges the open release-please PR under the pantheon-ai-bot App token, so
 # the workflows on the merge to main fire (a merge by GITHUB_TOKEN would not).
 # Ported from pantheon-org/tekhne. Run by .github/workflows/release-automerge.yml.
-# Env: GH_TOKEN (App token), GH_REPO (owner/name), CHECKS_TOKEN (optional: a token that may read the checks, used for `gh pr checks`
-#      instead of GH_TOKEN), CHECKS_WAIT_TRIES (default 20) and CHECKS_INTERVAL (seconds, default 15).
+# Env: GH_TOKEN (App token), GH_REPO (owner/name), CHECKS_TOKEN (optional: a token that may read checks, actions and pull requests, used
+#      for the main ci gate and `gh pr checks` instead of GH_TOKEN), CHECKS_WAIT_TRIES (default 20) and CHECKS_INTERVAL (seconds, default 15).
 #
 # A repository whose main has no required checks does not stop the merge of a release PR whose checks are pending or red, so this
 # script gates it itself: it waits for the checks to be reported, watches them, and merges only when every one passed.
+#
+# It also refuses to merge while the latest `ci` push run for the latest `main` commit is not completed successfully (#523). A
+# repository with no `ci` workflow (no `ci.yml`) gets a notice and skips this gate: its release merge is left to its own checks.
 #
 # A release PR changes only the files release-please writes, so the script also refuses to merge one that changes anything else: a
 # mistake or a compromise would otherwise merge unreviewed under the App token (#348). The allowed set is read from the repository's
@@ -45,6 +48,41 @@ if [ "$draft" = "true" ]; then
   exit 0
 fi
 
+read_gh() { GH_TOKEN="${CHECKS_TOKEN:-$GH_TOKEN}" gh "$@"; }
+
+# Refuse to merge while the latest `ci` push run for the latest `main` commit is not green (#523).
+main_sha="$(read_gh api "repos/$GH_REPO/commits/main" --jq .sha)"
+if ! main_runs="$(read_gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=1" --jq '
+  .workflow_runs[0] // empty
+  | [.status, (.conclusion // ""), (.html_url // ""), (.id | tostring), (.head_sha // "")]
+  | join("\u001f")' 2>&1)"; then
+  if grep -q 'HTTP 404' <<<"$main_runs"; then
+    echo "::notice::No ci workflow (ci.yml); skipping the main ci gate for PR #$number." | tee -a "$GITHUB_STEP_SUMMARY"
+  else
+    echo "::error::Could not read ci runs on main: $main_runs"
+    echo "- PR #$number: could not read ci runs on main; not merged." >> "$GITHUB_STEP_SUMMARY"
+    exit 1
+  fi
+elif [ -z "$main_runs" ]; then
+  echo "::error::No ci run found for main commit $main_sha; not merging PR #$number."
+  echo "- PR #$number: no ci run found on main ($main_sha); not merged." >> "$GITHUB_STEP_SUMMARY"
+  exit 1
+else
+  IFS=$'\x1f' read -r main_status main_conclusion main_url main_run_id main_run_sha <<<"$main_runs"
+  if [ "$main_run_sha" != "$main_sha" ]; then
+    echo "::error::No ci run found for main commit $main_sha (the latest is for ${main_run_sha:-an unknown commit}); not merging PR #$number."
+    echo "- PR #$number: no ci run found on main ($main_sha); not merged." >> "$GITHUB_STEP_SUMMARY"
+    exit 1
+  fi
+  if [ "$main_status" != "completed" ] || [ "$main_conclusion" != "success" ]; then
+    main_state="${main_conclusion:-$main_status}"
+    echo "::error::Latest ci run on main commit $main_sha is $main_state${main_url:+ ($main_url)}; not merging PR #$number until main is green."
+    echo "- PR #$number: main ci is $main_state${main_url:+ ([run]($main_url))}; not merged." >> "$GITHUB_STEP_SUMMARY"
+    exit 1
+  fi
+  echo "Main ci is green for commit $main_sha (run $main_run_id)."
+fi
+
 # pr-auto-rebase.yml skips release-please branches, so BEHIND is the ordinary state of a release
 # PR rather than an edge case: refresh the branch and stay in the run, because the next schedule is
 # a week away. DIRTY cannot be fixed here and needs a person. BLOCKED is not skipped: a pull request
@@ -68,7 +106,7 @@ esac
 
 tries="${CHECKS_WAIT_TRIES:-20}"
 interval="${CHECKS_INTERVAL:-15}"
-checks() { GH_TOKEN="${CHECKS_TOKEN:-$GH_TOKEN}" gh pr checks "$number" --repo "$GH_REPO" "$@"; }
+checks() { read_gh pr checks "$number" --repo "$GH_REPO" "$@"; }
 
 # The checks of a freshly pushed release branch take a moment to be reported; until then gh says "no checks reported".
 for ((try = 1; ; try++)); do

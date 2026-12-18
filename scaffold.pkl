@@ -1,7 +1,7 @@
 // Written by `pantheon-scaffold init`. From here on `pantheon-scaffold upgrade` edits the amends line and the imports of the package, and everything else is yours.
-amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0::sha256:d54c3aa835d8cba0b0bd737fda52c5ba1597a495d68d7c51adadc70772421091#/Config.pkl"
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/Config.pkl"
 
-import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.0/pantheon-scaffold@0.6.0::sha256:d54c3aa835d8cba0b0bd737fda52c5ba1597a495d68d7c51adadc70772421091#/Builtins.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/Builtins.pkl"
 import "presets/cache-dirs.pkl" as preset3
 import "presets/gitignore.pkl" as preset0
 import "presets/plumber.pkl" as preset1
@@ -9,11 +9,12 @@ import "presets/renovate.pkl" as preset2
 
 options {
   ecosystem = "typescript"
-  runnerVersion = "0.6.0"
+  runnerVersion = "0.6.1"
   skills = false
   binary = false
   markdownlint = true
   biome = true
+  telemetry = true
 }
 
 presets {

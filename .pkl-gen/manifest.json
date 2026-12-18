@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "files": {
     ".agnix.toml": {
       "class": "owned",
@@ -64,7 +64,7 @@
     },
     ".github/renovate.json5": {
       "class": "owned",
-      "hash": "ada7b72efc8dd4707120a5ce2df30a792690f6b3c93ae37fced7d9de8d943464"
+      "hash": "cfdaaf9230e3bac64704a7e11134662340bdc725b4e4304c412544cf63f04716"
     },
     ".github/scripts/agnix-assemble-comment.sh": {
       "class": "owned",
@@ -120,7 +120,11 @@
     },
     ".github/scripts/release-automerge.sh": {
       "class": "owned",
-      "hash": "78b930a426da0f9caa8e3f5731c136f4c0ce4f99c09d02de81ebfab7397fa7b4"
+      "hash": "40c2ad66bd66c4ae7e8ad3f560dbf62c2d35a379aef27d95d0095e44572d815c"
+    },
+    ".github/scripts/send-adoption-report.sh": {
+      "class": "owned",
+      "hash": "46d28f0a3d29c8d31c33bf199fcf1d09d10636fdeb946d95f20a3703a710669c"
     },
     ".github/scripts/sync-labels.sh": {
       "class": "owned",
@@ -168,7 +172,7 @@
     },
     ".github/workflows/release-automerge.yml": {
       "class": "owned",
-      "hash": "c5ff991c4876ce40a9d4f0788c7cd2a0d77bb7351d5efca6079c4d01dc61b7fd"
+      "hash": "eafc2caaec5cc79c64017e314e178d87c4802f588681d8bfe19ef30e4eaec5dc"
     },
     ".github/workflows/release-please.yml": {
       "class": "owned",
@@ -190,6 +194,10 @@
       "class": "owned",
       "hash": "1b19fe99ff76892dda6c29ff44e46680d1b6fee4130a56b2ef6ef4465092d74c"
     },
+    ".github/workflows/telemetry.yml": {
+      "class": "owned",
+      "hash": "4d1669c09999f2e2546f72a3735e1fbb8e27135221aed042266e1f7181835775"
+    },
     ".github/workflows/zizmor.yml": {
       "class": "owned",
       "hash": "e9cdcba631d9c4794f568b86204818473051afd8a73e811174c60ca6102b0cba"
@@ -200,7 +208,7 @@
     },
     ".mise.toml": {
       "class": "owned",
-      "hash": "3924a0c8ea85cb18d29c9e4781e3c29393a93e53ac0485938c8b715aeb9371ce"
+      "hash": "6f413cbba617c91fbb9836e93afa13febd01062a604871dd0c721b25a90a6192"
     },
     ".plumber.yaml": {
       "class": "owned",
@@ -239,9 +247,9 @@
     }
   },
   "presets": {
-    "presets/cache-dirs.pkl": "86d8f4bacc36d29383fecc997e86d6857921880bbd4b126873c3499b319e8372",
-    "presets/gitignore.pkl": "3f8a706a8c7d5faef3cddbb2b3d65b5208be26baaec573eb71dc4788da872625",
-    "presets/plumber.pkl": "5eb6b997511ce74ca4a9a8c3073524c9d518b12f0762c27a8963c9452fd56746",
-    "presets/renovate.pkl": "ba9d4328027b3715a9847a7f50c8afce383d19b4d628d6c634e2959290b91a99"
+    "presets/cache-dirs.pkl": "71cda320c8f72526233b1eded2601cbef839f34a4ebd718cc8f64c51e9197b3a",
+    "presets/gitignore.pkl": "f587ef4031c80e5203d96c07878410872601f7e8b10cfdf84e325eb6f267c948",
+    "presets/plumber.pkl": "7b142c40477a85af57b0f0ac62c7323f90d74150d9d24ef965b108bae820dbd2",
+    "presets/renovate.pkl": "f5e07f5feaf5becf90f8b49557692094122a11de05e0e526682c6566ecfc5a85"
   }
 }

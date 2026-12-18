@@ -36,6 +36,7 @@
         ".github/workflows/release-automerge.yml",
         ".github/workflows/commit-types.yml",
         ".github/workflows/conventional-commits.yml",
+        ".github/workflows/telemetry.yml",
         ".github/workflows/release-please.yml",
         ".github/workflows/zizmor.yml",
         ".github/workflows/scorecard.yml",

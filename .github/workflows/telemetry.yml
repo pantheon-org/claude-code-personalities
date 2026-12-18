@@ -1,0 +1,66 @@
+# Reports this repository's onboarding to pantheon-org/pantheon-scaffold, so the scaffold can see
+# which package it is on and what it uses, without polling GitHub. Opt in with
+# options.telemetry in scaffold.pkl; leave it out with telemetry = false.
+#
+# What is sent: the package and runner version, the ecosystem, the option values, the Builtins
+# present and left out, the Preset file names, the count of drifted files and whether `check`
+# passes. No file contents, secrets, commits or authors. The exact payload is written to the job
+# summary on every run, before anything leaves, and `bash .github/scripts/send-adoption-report.sh
+# --print` prints it locally.
+#
+# The job holds no secret. It asks GitHub for an OIDC token that proves which repository it runs in,
+# and sends the report and that token to the verifier at https://pantheon-scaffold-adoption.pantheon-ai-reporter.workers.dev. The verifier checks the token
+# and posts the report as a comment on the "Adoption reports" issue under the reporter App.
+# Sends on a push to main that changes scaffold.pkl, the manifest or the runner pin, and weekly.
+name: Adoption report
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - scaffold.pkl
+    - .pkl-gen/manifest.json
+    - .mise.toml
+    - mise.toml
+    - .github/workflows/telemetry.yml
+  schedule:
+  - cron: 23 5 * * 1
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: telemetry
+  cancel-in-progress: false
+jobs:
+  report:
+    name: Adoption report
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      with:
+        version: 2026.10.25
+        install: false
+        cache: false
+    - name: Install the pinned tools from the lock file
+      run: mise install --locked
+    - name: Build the report and print it in the job summary
+      run: |
+        mise x -- bash .github/scripts/send-adoption-report.sh --print > report.json
+        { echo '### Adoption report'; echo '```json'; cat report.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        BUILTINS: actionlint actions-lock agnix aislop audit-skill backlog-issue biome branch-skew claude-settings coderabbit commit-types conventional-commits ctxharness dependabot gitignore hk inline-scripts issue-forms markdownlint mise mise-ci no-cache-files pages plumber pr-agent pr-auto-rebase pr-issue pull-request-template release release-automerge release-bump release-please renovate rulesets rust-idioms scaffold-check scorecard secrets security sync-labels telemetry upgrade zizmor
+    - name: Send the report with this job's OIDC token
+      run: |
+        bash .github/scripts/send-adoption-report.sh --send
+      env:
+        REPORT_FILE: report.json
+        ADOPTION_ENDPOINT: https://pantheon-scaffold-adoption.pantheon-ai-reporter.workers.dev
+        ADOPTION_AUDIENCE: pantheon-scaffold-adoption
