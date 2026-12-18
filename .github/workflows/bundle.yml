@@ -20,13 +20,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/create-github-app-token@v1
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: token
         with:
           app-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          # Only what the bundle commit needs, not every permission the app holds.
+          permission-contents: write
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.token.outputs.token }}
           # shipped-hashes.json is regenerated from the history of data/, so a
@@ -41,13 +43,10 @@ jobs:
           # restoring the same broken state on every retry.
           cache_key_prefix: mise-v2-ctxharness
         env:
-          # mise's default npm backend (aube) refuses to install a
-          # low-weekly-download package non-interactively in CI
-          # (npm:ctxharness) rather than prompting; there's no `--allow-low-
-          # downloads` passthrough, so fall back to shelling out to real npm
-          # instead of aube's vetting-heavy resolver.
+          # MISE_YES lets mise install a low-weekly-download package (npm:ctxharness)
+          # without prompting. The tools install through mise's default npm backend,
+          # from the committed mise.lock.
           MISE_YES: "1"
-          MISE_NPM_SHELL_OUT: "1"
 
       - run: bun install
 

@@ -1,0 +1,12 @@
+# betterleaks configuration, read by the secret-scan workflow (.github/scripts/betterleaks-scan.sh passes it with --config).
+# Seeded once by pantheon-scaffold: this file belongs to the repository, and the scaffold never overwrites it.
+# Syntax: https://github.com/betterleaks/betterleaks/blob/main/docs/config.md
+
+# Keep the built-in rules, and add to them.
+[extend]
+useDefault = true
+
+# Allow-list a false positive. For example, by path:
+# [allowlist]
+# description = "Test fixtures with fake credentials"
+# paths = ['''^tests/fixtures/''']

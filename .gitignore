@@ -1,6 +1,5 @@
 node_modules/
 bun.lock
-mise.lock
 *.local
 dist/
 .env
@@ -20,3 +19,5 @@ hk.local.pkl
 !mise.toml
 !AGENTS.md
 !CLAUDE.md
+.pkl-gen/cache/
+.rumdl_cache/

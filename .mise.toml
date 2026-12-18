@@ -1,0 +1,51 @@
+# The scaffold's tools and mise policy. mise reads this file together with mise.toml, and a tool or
+# setting listed in both takes its value here. The runner owns this file: put your own tools and
+# tasks in mise.toml.
+
+[tools]
+# Workflow linter (expressions, `needs:`, shell in `run:` blocks). Pinned exactly,
+# like zizmor, so a new release cannot fail a commit that did not touch a rule.
+actionlint = "1.7.12"
+# Workflow security linter. Pinned in the scaffold package (Tools.pkl).
+zizmor = "1.32.0"
+# hk publishes no Intel macOS build, and mise resolves every tool in the config before it runs
+# anything, so a hard pin here fails `mise install` on such a machine and takes the rest of the
+# toolset with it. Lazy keeps it out of `mise install`; the postinstall hook below skips the
+# wiring where it is not installed, and `mise install --include-lazy` (or `brew install hk`)
+# installs it for someone who runs the hooks.
+hk = { version = "latest", lazy = true }
+pkl = "latest"
+yq = "latest"
+jq = "latest"
+shellcheck = "latest"
+# Lints the Markdown; the repository owns its markdownlint configuration. Pinned in the scaffold package (Tools.pkl).
+"npm:markdownlint-cli2" = "0.24.2"
+# Checks and formats JavaScript, TypeScript and JSON; the repository owns biome.json. Pinned in the scaffold package (Tools.pkl).
+biome = "2.5.8"
+# Lints skill frontmatter and agent files. Pinned in the scaffold package (Tools.pkl).
+"github:agent-sh/agnix" = "0.56.6"
+# The scaffold runner, released together with the package that rendered this file.
+"github:pantheon-org/pantheon-scaffold" = "0.6.1"
+
+[settings]
+# Refuse tool releases younger than a week when resolving versions.
+minimum_release_age = "7d"
+# Record every tool in mise.lock with its checksum, and refuse a tool whose provenance
+# attestation does not verify. Limited to the platforms the runner is built for: with no
+# list mise locks every platform and names the package zip for the ones with no runner.
+lockfile = true
+locked_verify_provenance = true
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+
+[env]
+# Wrap hk-invoked git hooks in `mise x` so pinned tools are on PATH without
+# shell activation.
+HK_MISE = "1"
+
+[hooks]
+# After tools are installed, wire up the git hooks (idempotent). Skipped where hk was not installed:
+# it is lazy, because it has no Intel macOS build, and `mise install` has to keep working there.
+postinstall = "if command -v hk >/dev/null; then hk install; fi"
+# On entering the project, ensure tools are installed. On first run this
+# triggers postinstall (which installs the git hooks); afterwards it is a no-op.
+enter = "mise install -q"

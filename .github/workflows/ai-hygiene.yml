@@ -43,13 +43,10 @@ jobs:
           # restoring the same broken state on every retry.
           cache_key_prefix: mise-v2-ctxharness
         env:
-          # mise's default npm backend (aube) refuses to install a
-          # low-weekly-download package non-interactively in CI
-          # (npm:ctxharness) rather than prompting; there's no `--allow-low-
-          # downloads` passthrough, so fall back to shelling out to real npm
-          # instead of aube's vetting-heavy resolver.
+          # MISE_YES lets mise install a low-weekly-download package (npm:ctxharness)
+          # without prompting. The tools install through mise's default npm backend,
+          # from the committed mise.lock.
           MISE_YES: "1"
-          MISE_NPM_SHELL_OUT: "1"
 
       - name: Install dependencies
         run: bun install
@@ -93,6 +90,7 @@ jobs:
       # status vars so the report still renders if a check step never ran.
       - name: Compose report
         run: |
+          # inline-ok: builds one report body from step outputs; it only means something in this job
           {
             echo "<!-- ai-hygiene-report -->"
             echo "## AI hygiene report"
@@ -143,6 +141,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          # inline-ok: a retry wrapper around the one comment call; it has no use outside this step
           retry() {
             for attempt in 1 2 3; do
               if "$@"; then

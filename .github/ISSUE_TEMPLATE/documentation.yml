@@ -1,0 +1,26 @@
+name: Documentation
+description: A page is wrong, stale or missing.
+type: Documentation
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The path or URL of the page, and the section or heading when it is a long page.
+      placeholder: docs/runner-install.md, "Install the runner"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+      description: Quote the sentence that is wrong, or say what a reader cannot find.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: The corrected text, or the outline of what should be added. Optional.
+    validations:
+      required: false

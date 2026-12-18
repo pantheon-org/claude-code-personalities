@@ -1,0 +1,94 @@
+name: Bug report
+description: Something the runner or the package does is broken.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues before filing a new one. A bug is something that
+        should work and does not; a gap or a missing capability is an enhancement.
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What is broken
+      description: The failure and its consequence, in two or three sentences.
+      placeholder: The runner refuses to render a config that rendered before.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence that shows it, with the exact command.
+      placeholder: |
+        1. Run `mise x -- pantheon-scaffold render scaffold.pkl`
+        2. Observe the exit code and the message
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: The output, exit code or error text, quoted rather than paraphrased.
+    validations:
+      required: true
+  - type: textarea
+    id: consumer-impact
+    attributes:
+      label: Consumer impact
+      description: >-
+        Whether the change reaches anyone outside this repository (its users, or repositories that
+        consume what it ships), and if it does, how it is enforced, how someone on the old behaviour
+        is warned, and how they migrate. Write None and the reason when it reaches nobody.
+      placeholder: |
+        None: this repository's own tests only.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checkbox list of binary, testable criteria that decides when the issue can be closed.
+      placeholder: |
+        - [ ] The failure no longer reproduces
+        - [ ] A test covers the failure and the fix
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Conditions of satisfaction
+      description: One sentence naming the observable outcome, plus only the issue-specific gates beyond the repository's standing rules.
+      placeholder: The outcome is visible end to end; the issue-specific gate is ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `pantheon-scaffold latest`, or the release tag.
+      placeholder: 0.6.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: The operating system, the architecture and the version of the language runtime or toolchain.
+      placeholder: macOS 15.7 arm64, the runtime or toolchain version
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The line that proves it, a log, or the URL of a failing run.
+    validations:
+      required: false

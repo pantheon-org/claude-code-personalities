@@ -1,0 +1,71 @@
+// Written by `pantheon-scaffold migrate` from renovate.json5. Renovate reads that file before .github/renovate.json5, the one the scaffold renders,
+// so its rules would never apply beside the Builtin. This Preset adds them to the rendered file, and migrate --write deletes renovate.json5.
+// It follows the Builtin when the package changes, and fails, naming the part, when the rendered file no longer has the shape it edits.
+// Carried over, as written, comments included:
+//   timezone
+//   schedule, replacing the one the Builtin renders
+//   2 package rule(s)
+// The comments at the top of the old file:
+//   // Renovate configuration — automated dependency updates.
+//   // The Renovate GitHub App is already installed org-wide on pantheon-org, so
+//   // this file is all that's needed to activate it here.
+//   // Reference: https://docs.renovatebot.com/configuration-options/
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/GenFiles.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/Presets.pkl"
+
+// Cut and join at the match: replaceFirstMapped and replaceLastMapped double the backslashes of what the mapper returns.
+local function edit(text: String, pattern: Regex, with: String, last: Boolean): String =
+  let (found = pattern.findMatchesIn(text))
+    if (found.isEmpty)
+      throw("preset: the rendered .github/renovate.json5 has nothing that matches \(pattern.pattern), so the Builtin changed shape and this Preset has to be revisited")
+    else
+      let (m = if (last) found.last else found.first)
+        text.substring(0, m.start) + with + text.substring(m.end, text.length)
+
+function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
+  Presets.amendFile(files, ".github/renovate.json5", (f) -> (f) {
+    content =
+      let (c1 = edit(f.content, Regex(#"\n  "packageRules": \["#), #"""
+
+  // Weekly cadence: only open/update branches in a 4h window on Monday
+  // mornings, UK time. Cron syntax (not the deprecated "Later" syntax) per
+  // Renovate's own recommendation; a single instant isn't a valid window, so
+  // this gives it room in case the bot doesn't poll at exactly 06:00.
+  timezone: 'Europe/London',
+  "packageRules": [
+"""#, false))
+      let (c2 = edit(c1, Regex(#"(?s)\n  "schedule": .*?,\n(?=  ")"#), #"""
+
+  schedule: ['* 6-9 * * 1'],
+
+"""#, false))
+      let (c3 = edit(c2, Regex(#"\n    \}\n  \]\n\}\n$"#), #"""
+
+    },
+    {
+      description:
+        'Group every minor/patch update into one weekly PR and automerge it once CI is green. Excludes 0.x versions — SemVer allows breaking changes in any 0.x release, even patch/minor, so those fall through to the rule below instead.',
+      matchUpdateTypes: ['minor', 'patch'],
+      matchCurrentVersion: '!/^0\\./',
+      groupName: 'non-major dependencies',
+      automerge: true,
+      automergeType: 'pr',
+      // The repo already has "Allow auto-merge" enabled and only permits
+      // squash merges, so GitHub's native auto-merge (rather than Renovate
+      // polling and merging itself) is the right fit — it fires the moment
+      // required checks (ci, ai-hygiene, Plumber) go green.
+      platformAutomerge: true,
+    },
+    {
+      description:
+        'Major updates (and any 0.x minor/patch update) stay as their own PR — never grouped, never automerged — so the project owner reviews and merges manually.',
+      matchUpdateTypes: ['major'],
+      automerge: false,
+      reviewers: ['thoroc'],
+    }
+  ]
+}
+
+"""#, true))
+      c3
+  })

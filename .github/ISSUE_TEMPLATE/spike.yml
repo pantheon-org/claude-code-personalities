@@ -1,0 +1,45 @@
+name: Spike or investigation
+description: An open question that needs evidence before a decision.
+type: Spike
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A spike ends in a decision, not in shipped code. Name the questions, the
+        evidence that would answer them, and the deliverable: a recommendation, an
+        ADR, or the change the decision calls for.
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The question and the decision it feeds, in two or three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What is wrong today, or what would go wrong without the decision.
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions to answer
+      description: One bullet per question, each with the evidence or measurement that would answer it.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in, what is out, and the deliverable (an ADR, a recommendation, a change).
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links, prior discussion, and anything already measured.
+    validations:
+      required: false
