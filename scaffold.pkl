@@ -9,7 +9,6 @@ import "presets/renovate.pkl" as preset2
 
 options {
   ecosystem = "typescript"
-  runnerVersion = "0.6.1"
   skills = false
   binary = false
   markdownlint = true
