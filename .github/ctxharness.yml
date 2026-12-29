@@ -226,34 +226,41 @@ assertions:
     scanner: literalInMd
     scannerArgs:
       literal: 'release-please.yml'
-  - id: path-ai-hygiene-yml
+  - id: path-scan-analysis-yml
     extractor: fileExists
     extractorArgs:
-      path: '.github/workflows/ai-hygiene.yml'
+      path: '.github/workflows/scan-analysis.yml'
     scanner: literalInMd
     scannerArgs:
-      literal: 'ai-hygiene.yml'
-  - id: path-plumber-yml
+      literal: 'scan-analysis.yml'
+  - id: path-ci-testing-yml
     extractor: fileExists
     extractorArgs:
-      path: '.github/workflows/plumber.yml'
+      path: '.github/workflows/ci-testing.yml'
     scanner: literalInMd
     scannerArgs:
-      literal: 'plumber.yml'
+      literal: 'ci-testing.yml'
+  - id: path-scaffold-config-pkl
+    extractor: fileExists
+    extractorArgs:
+      path: '.scaffold/config.pkl'
+    scanner: literalInMd
+    scannerArgs:
+      literal: '.scaffold/config.pkl'
   - id: path-plumber-yaml
     extractor: fileExists
     extractorArgs:
-      path: '.plumber.yaml'
+      path: '.github/plumber.yaml'
     scanner: literalInMd
     scannerArgs:
-      literal: '.plumber.yaml'
+      literal: '.github/plumber.yaml'
   - id: path-ctxharness-yml
     extractor: fileExists
     extractorArgs:
-      path: '.ctxharness.yml'
+      path: '.github/ctxharness.yml'
     scanner: literalInMd
     scannerArgs:
-      literal: '.ctxharness.yml'
+      literal: '.github/ctxharness.yml'
   - id: path-CLAUDE-md
     extractor: fileExists
     extractorArgs:
