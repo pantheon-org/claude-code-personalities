@@ -12,10 +12,16 @@ local hygieneChecks = new Mapping<String, Step> {
         check = "bunx tsc --noEmit -p {{workspace_indicator}}"
     }
     ["lint"] = Builtins.biome
-    ["markdown"] = Builtins.markdown_lint
+    // Rendered by pantheon-scaffold, so a fix here would be drift: the template starts with a level 2 heading
+    // and the rendered workflows end without a newline.
+    ["markdown"] = (Builtins.markdown_lint) {
+        exclude = List(".github/pull_request_template.md")
+    }
     ["actionlint"] = Builtins.actionlint
     ["trailing-whitespace"] = Builtins.trailing_whitespace
-    ["end-of-file-fixer"] = Builtins.newlines
+    ["end-of-file-fixer"] = (Builtins.newlines) {
+        exclude = List(".github/workflows/{ci,pr,release,repo,scan}-*.yml")
+    }
     ["check-merge-conflict"] = Builtins.check_merge_conflict
     ["check-added-large-files"] = Builtins.check_added_large_files
     ["check-case-conflict"] = Builtins.check_case_conflict
