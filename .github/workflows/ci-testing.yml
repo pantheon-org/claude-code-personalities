@@ -1,0 +1,158 @@
+# The build, test, lint and render checks of this repository, one job per check: inline-scripts, scaffold-check.
+# The workflow triggers on every pull request; its jobs are gated at the job level on the union of the checks' path sets, so each required check still reports.
+# Each check's own notes follow.
+#
+# inline-scripts
+#
+# Rule: a `run:` block in a workflow or composite action may hold at most 15 lines
+# of code (blank and comment lines excluded). Longer logic belongs in a script under
+# .github/scripts/, where it can be run locally, shellchecked and tested; the step
+# then calls it. Values reach the script through `env:`, never by pasting `${{ }}`
+# into its text. A block that must stay long can opt out with a line
+# `# inline-ok: <reason>` inside it. Ported from pantheon-org/tekhne.
+#
+# Runs on every pull request with its job gated on workflow and action.yml changes at
+# the job level, so the required check still reports; also runs on push to main as a
+# post-merge safety net. Deterministic and offline.
+#
+# scaffold-check
+#
+# Checks that the files on disk match what the scaffold config renders. The workflow triggers on
+# every pull request, and its job runs only when the changed files are not documentation-only:
+# a documentation-only change cannot make the render drift. The gate is at the job level so the
+# required check still reports.
+#
+# A failed job on a pull request from this repository leaves one comment, updated in place, that names the failing step and the command
+# that fixes it; the next passing run says so in the same comment. A pull request from a fork or from Dependabot has a read-only token,
+# so the log is all there is.
+name: 'CI: Testing'
+'on':
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    - reopened
+    branches:
+    - main
+  push:
+    branches:
+    - main
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  changes:
+    name: Changed paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+      workflows: ${{ steps.diff.outputs.workflows }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Work out which files changed
+      id: diff
+      run: bash .github/scripts/changed-paths.sh "$BASE_SHA"
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+  inline-scripts:
+    name: Inline Scripts
+    runs-on: ubuntu-latest
+    needs:
+    - changes
+    if: needs.changes.outputs.code == 'true' || needs.changes.outputs.workflows == 'true'
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Check run blocks are short
+      run: bash .github/scripts/check-inline-scripts.sh
+  check:
+    name: Scaffold check
+    runs-on: ubuntu-latest
+    needs:
+    - changes
+    if: (needs.changes.outputs.code == 'true' || needs.changes.outputs.workflows == 'true') && (github.event_name == 'pull_request')
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      with:
+        version: 2026.10.25
+        install: false
+        cache: false
+    - name: Install the pinned tools from the lock file
+      id: install
+      run: mise install --locked
+    - name: Keep the package cache so an outage does not block the check
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .pkl-gen/cache
+        key: pantheon-scaffold-${{ hashFiles('.scaffold.pkl', '.scaffold/**') }}
+        restore-keys: pantheon-scaffold-
+    - name: Check that the scaffold files match the render
+      id: check
+      run: |
+        set -o pipefail
+        mise x -- pantheon-scaffold check --attempts 3 2>&1 | tee "$RUNNER_TEMP/scaffold-check.log"
+    - name: Assemble the scaffold check comment
+      if: '!cancelled() && github.event_name == ''pull_request'' && github.event.pull_request.head.repo.fork == false && github.actor != ''dependabot[bot]'''
+      continue-on-error: true
+      run: bash .github/scripts/scaffold-check-comment.sh comment.md
+      env:
+        INSTALL_OUTCOME: ${{ steps.install.outcome }}
+        CHECK_OUTCOME: ${{ steps.check.outcome }}
+        CHECK_LOG: ${{ runner.temp }}/scaffold-check.log
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    - name: Report in the job summary
+      id: report
+      if: '!cancelled() && github.event_name == ''pull_request'' && github.event.pull_request.head.repo.fork == false && github.actor != ''dependabot[bot]'''
+      continue-on-error: true
+      run: |
+        cat comment.md >> "$GITHUB_STEP_SUMMARY"
+  inline-scripts-cancel-run:
+    name: Cancel the run (inline-scripts failed)
+    runs-on: ubuntu-latest
+    needs:
+    - inline-scripts
+    if: failure()
+    permissions:
+      actions: write
+    timeout-minutes: 5
+    steps:
+    - name: Cancel the other jobs of this run
+      run: |
+        gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+          || echo "::warning title=Run not cancelled::the token cannot cancel this run (a fork's pull request has a read-only token), so the other jobs run to the end"
+      env:
+        GH_TOKEN: ${{ github.token }}
+  check-cancel-run:
+    name: Cancel the run (check failed)
+    runs-on: ubuntu-latest
+    needs:
+    - check
+    if: failure()
+    permissions:
+      actions: write
+    timeout-minutes: 5
+    steps:
+    - name: Cancel the other jobs of this run
+      run: |
+        gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+          || echo "::warning title=Run not cancelled::the token cannot cancel this run (a fork's pull request has a read-only token), so the other jobs run to the end"
+      env:
+        GH_TOKEN: ${{ github.token }}

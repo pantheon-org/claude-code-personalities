@@ -11,11 +11,11 @@
 //   $.github.controls.pipelineMustNotUseDockerInDocker: undefined vs {"enabled":true,"detectInsecureDaemon":true}
 //   $.github.controls.securityJobsMustNotBeWeakened: undefined vs {"enabled":true,"securityJobPatterns":["*codeql*","*dependency-review*","*trufflehog*","*gitleaks*","*osv-scanner*","*-sast","*-sast-*","*-scan","*scan*","*-security","*-security-*","*-audit","*-audit-*"],"allowFailureMustBeFalse":{"enabled":true},"rulesMustNotBeRedefined":{"enabled":true},"whenMustNotBeManual":{"enabled":true}}
 //   $.github.controls.workflowMustIncludeRequiredActions: undefined vs {"enabled":false,"requiredGroups":[]}
-import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/GenFiles.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/GenFiles.pkl"
 
 function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFiles.GenFile> =
   (files) {
-    [".plumber.yaml"] = new GenFiles.GenFile { content = ##"""
+    [".github/plumber.yaml"] = new GenFiles.GenFile { content = ##"""
 # Plumber Configuration — Trust Policy Manager for GitHub Actions
 # This file is required for 'plumber analyze' to work.
 # Reference: https://github.com/getplumber/plumber

@@ -6,12 +6,12 @@
 #                                     job's GitHub OIDC token (audience $ADOPTION_AUDIENCE) as the bearer; no secret
 #
 # The report holds only: the package and runner version, the ecosystem, the option values that are plain text,
-# numbers or booleans, the Builtins present and left out, the Preset file names, the count of drifted files and
+# numbers or booleans, the Builtins present (loaded), those that render a file, and left out, the Preset file names, the count of drifted files and
 # whether `check` passes. No file contents, secrets, commits or authors. Rendered by pantheon-scaffold from
 # options.telemetry; the schema is docs/adoption-report.schema.json in pantheon-org/pantheon-scaffold.
 #
 # Environment: GITHUB_REPOSITORY (owner/name), BUILTINS (the Builtins the render did not leave out, separated
-# by spaces), PANTHEON_SCAFFOLD (the runner, default pantheon-scaffold), SCAFFOLD_PKL (default scaffold.pkl).
+# by spaces), SCAFFOLD_MANIFEST (the manifest, default .scaffold/manifest.json, or .pkl-gen/manifest.json where an older render left it, which names the Builtin behind each file), PANTHEON_SCAFFOLD (the runner, default pantheon-scaffold), SCAFFOLD_PKL (default: the config the runner finds in the repository).
 
 set -euo pipefail
 
@@ -44,12 +44,22 @@ if [ "$mode" != "--print" ]; then
 fi
 
 runner="${PANTHEON_SCAFFOLD:-pantheon-scaffold}"
-pkl="${SCAFFOLD_PKL:-scaffold.pkl}"
+pkl="${SCAFFOLD_PKL:-}"
 repository="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is owner/name}"
 
-doctor=$("$runner" doctor "$pkl" --json)
+manifest="${SCAFFOLD_MANIFEST:-}"
+if [ -z "$manifest" ]; then
+	for candidate in .scaffold/manifest.json .pkl-gen/manifest.json; do
+		if [ -f "$candidate" ]; then
+			manifest="$candidate"
+			break
+		fi
+	done
+fi
+[ -n "$manifest" ] && [ -f "$manifest" ] || manifest=/dev/null
+doctor=$("$runner" doctor ${pkl:+"$pkl"} --json)
 set +e
-check_output=$("$runner" check "$pkl" 2>&1 >/dev/null)
+check_output=$("$runner" check ${pkl:+"$pkl"} 2>&1 >/dev/null)
 check_status=$?
 set -e
 drifted=0
@@ -62,10 +72,15 @@ jq -n \
   --argjson doctor "$doctor" \
   --arg repository "$repository" \
   --arg builtins "${BUILTINS:-}" \
+  --slurpfile manifest "$manifest" \
   --argjson drifted "$drifted" \
   --argjson passes "$([ "$check_status" -eq 0 ] && echo true || echo false)" '
   def text: type == "string" and length > 0 and length <= 200;
   ($doctor.leftOut // []) as $left
+  # The Builtins that own at least one file the render wrote, read from the manifest. A manifest written before the package recorded
+  # the Builtin behind each file has none, and the field is left out rather than reported as an empty list.
+  | ([($manifest[0].files // {}) | to_entries[] | select(.value.class != "external") | (.value.builtins // [])[]] | unique) as $owners
+  | (if $owners == [] then null else ($owners - ($left | map(.name)) | .[:100]) end) as $rendered
   | {
       schema_version: 1,
       repository: $repository,
@@ -76,9 +91,11 @@ jq -n \
         | map(select((.value | type) == "boolean" or (.value | type) == "number" or (.value | text)))
         | .[:100] | from_entries),
       builtins_present: (($builtins | split(" ") | map(select(length > 0))) - ($left | map(.name)) | .[:100]),
+      builtins_rendered: $rendered,
       builtins_left_out: ($left | map({name: .name, reason: .reason}) | .[:100]),
       presets: (($doctor.presets // []) | map(select(text)) | .[:100]),
       drifted_files: $drifted,
       tools: [],
       check_passes: $passes
-    }'
+    }
+  | if .builtins_rendered == null then del(.builtins_rendered) else . end'

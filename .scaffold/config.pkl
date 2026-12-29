@@ -1,7 +1,7 @@
 // Written by `pantheon-scaffold init`. From here on `pantheon-scaffold upgrade` edits the amends line and the imports of the package, and everything else is yours.
-amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/Config.pkl"
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/Config.pkl"
 
-import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold@0.6.1::sha256:57144fe770201f500f8f0fc8bebff0654455b40db5aaae2d4bf5202d1f84a34a#/Builtins.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/Builtins.pkl"
 import "presets/cache-dirs.pkl" as preset3
 import "presets/gitignore.pkl" as preset0
 import "presets/plumber.pkl" as preset1
@@ -14,6 +14,12 @@ options {
   markdownlint = true
   biome = true
   telemetry = true
+  // The release pull request is merged by a person, as before the upgrade (the package default is now "always").
+  releaseAutomerge = "variable"
+  // No Dependency Dashboard issue, as before the upgrade.
+  dependencyDashboard = false
+  // Renovate leaves the action pins alone, as before the upgrade.
+  dependabotGithubActions = "off"
 }
 
 presets {

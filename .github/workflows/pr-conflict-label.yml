@@ -1,0 +1,45 @@
+# GitHub's pull request list does not show a merge conflict, and its search has
+# no filter for one. This adds the `conflict` label to every open pull request
+# that cannot merge and removes it from one that can, so the list shows it and
+# `label:conflict` filters on it. A push to main is what creates a conflict, and
+# a push to the pull request is what resolves one, so it runs on both.
+# Runs on every change: a conflict depends on the base branch, not on the paths
+# the pull request touches, so no path policy applies.
+# Uses the built-in GITHUB_TOKEN: no App is needed. A fork's pull request has a
+# read-only token and is skipped.
+name: 'PR: Label conflicts'
+'on':
+  push:
+    branches:
+    - main
+  pull_request:
+    types:
+    - opened
+    - reopened
+    - synchronize
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: pr-conflict-label-${{ github.event.pull_request.number || 'all' }}
+  cancel-in-progress: true
+jobs:
+  label:
+    name: Label conflicting PRs
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 10
+    steps:
+    - name: Checkout scripts
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        sparse-checkout: .github/scripts
+    - name: Label pull requests that cannot merge
+      run: bash .github/scripts/label-conflicts.sh
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}

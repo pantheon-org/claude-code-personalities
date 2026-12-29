@@ -6,8 +6,10 @@ body:
     attributes:
       value: |
         A spike ends in a decision, not in shipped code. Name the questions, the
-        evidence that would answer them, and the deliverable: a recommendation, an
-        ADR, or the change the decision calls for.
+        evidence that would answer them, and the deliverable: an ADR for a decision
+        taken, a new issue for the work the decision calls for, both, or a recorded
+        decision not to adopt with the event that would reopen it. The spike closes
+        once those exist and are linked from it.
   - type: textarea
     id: what
     attributes:
@@ -33,7 +35,7 @@ body:
     id: scope
     attributes:
       label: Scope
-      description: What is in, what is out, and the deliverable (an ADR, a recommendation, a change).
+      description: What is in, what is out, and the deliverable (an ADR, a new issue for the work, both, or a recorded decision not to adopt).
     validations:
       required: true
   - type: textarea

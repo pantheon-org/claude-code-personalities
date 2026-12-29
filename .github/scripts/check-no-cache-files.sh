@@ -14,7 +14,7 @@
 # path that no longer exists on disk (a deletion being committed) is not checked,
 # so removing a cache folder is always allowed.
 #
-# The folder list follows options.ecosystem in scaffold.pkl (a Preset changes it
+# The folder list follows options.ecosystem in the scaffold config (a Preset changes it
 # with Presets.amendContext, key cacheDirs). Rendered by pantheon-scaffold; the
 # runner reads the cache_dirs line below to warn before a render, so keep it on
 # one line.
@@ -109,5 +109,5 @@ echo "  git rm -r --cached <folder>"
 echo "  echo '<folder>/' >> .gitignore"
 echo
 echo "If a folder on this list is meant to be committed, leave the check out with"
-echo "options { without { \"no-cache-files\" } } in scaffold.pkl, or replace the list with a Preset."
+echo "options { without { \"no-cache-files\" } } in the scaffold config, or replace the list with a Preset."
 exit 1

@@ -14,7 +14,7 @@
 set -euo pipefail
 
 types_file="${1:-.github/commit-types.txt}"
-workflow_file="${2:-.github/workflows/conventional-commits.yml}"
+workflow_file="${2:-.github/workflows/pr-conventional-commits.yml}"
 
 die() {
   echo "check-commit-types: $1" >&2

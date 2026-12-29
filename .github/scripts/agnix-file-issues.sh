@@ -8,7 +8,7 @@
 # request. Whether a pull request fails is decided separately, by
 # agnix-introduced-errors.sh.
 #
-# Errors: one issue per rule and file, labelled "bug".
+# Errors: one issue per rule and file, of the type ISSUE_TYPE (Bug).
 #   - An open issue is found by a marker in its body,
 #     "<!-- agnix-finding: RULE FILE -->", or, for an issue filed by hand, by the
 #     title "agnix RULE: FILE". A closed issue is ignored, so a finding that
@@ -17,7 +17,7 @@
 #     or "main" (MODE=main) and the workflow run.
 #   - An existing issue is left alone: no comment is added for each pull request.
 #
-# Warnings: one issue per rule, labelled "enhancement", listing every file and
+# Warnings: one issue per rule, of the type WARNING_ISSUE_TYPE (Task), listing every file and
 # line the rule is reported on (the first 100 files).
 #   - Each file is listed with its own lines and messages, so a message is never
 #     separated from the file it belongs to.
@@ -225,15 +225,24 @@ verify_body() {
     fi
 }
 
-# create_issue <title> <marker> <label> [file...]: creates an issue from
+# set_type <number> <type>: the kind of an issue is its native type, not a label. An
+# account that does not define the type keeps the issue, untyped.
+set_type() {
+    [ -n "$2" ] || return 0
+    gh api -X PATCH "repos/$REPO/issues/$1" -f type="$2" </dev/null >/dev/null 2>&1 \
+        || echo "::notice::Could not set the type $2 on #$1; the account may not define it."
+}
+
+# create_issue <title> <marker> <type> <label> [file...]: creates an issue from
 # $BODY_FILE and sets CREATED to the surviving number (this run's, or a lower one
 # from an overlapping run). CREATED stays empty if nothing was filed. The issue
 # is read back and checked unless it was closed as a duplicate.
 create_issue() {
-    local title="$1" mark="$2" label="$3" url number first
-    shift 3
+    local title="$1" mark="$2" type="$3" label="$4" url number first labels=()
+    shift 4
+    [ -z "$label" ] || labels=(--label "$label")
     CREATED=""
-    if url="$(gh issue create --repo "$REPO" --title "$title" --body-file "$BODY_FILE" --label "$label" </dev/null)"; then
+    if url="$(gh issue create --repo "$REPO" --title "$title" --body-file "$BODY_FILE" ${labels[@]+"${labels[@]}"} </dev/null)"; then
         number="${url##*/}"
         if ! [[ "$number" =~ ^[0-9]+$ ]]; then
             echo "::warning::Filed an issue but could not read its number."
@@ -241,6 +250,7 @@ create_issue() {
             return
         fi
         echo "Filed ${url}."
+        set_type "$number" "$type"
 
         # Another run may have filed the same finding at the same moment. The
         # lowest number wins; this run closes its own if it is the later one.
@@ -311,7 +321,7 @@ while IFS= read -r entry; do
         echo ""
     } >"$BODY_FILE"
 
-    create_issue "$title" "$(marker "$rule" "$file")" bug "$file"
+    create_issue "$title" "$(marker "$rule" "$file")" "${ISSUE_TYPE-Bug}" "${ISSUE_LABEL:-}" "$file"
     if [ -n "$CREATED" ]; then
         printf '%s\n' "- \`${rule}\` in \`${file}\`: #${CREATED}" >>"$TRACKED_FILE"
     fi
@@ -412,7 +422,7 @@ while IFS= read -r entry; do
         continue
     fi
 
-    create_issue "$title" "$mark" enhancement "${SHOWN_FILES[@]}"
+    create_issue "$title" "$mark" "${WARNING_ISSUE_TYPE-Task}" "${WARNING_ISSUE_LABEL:-}" "${SHOWN_FILES[@]}"
     if [ -n "$CREATED" ]; then
         printf '%s\n' "- warnings \`${rule}\` in ${count} ${plural}: #${CREATED}" >>"$TRACKED_FILE"
     fi

@@ -2,7 +2,11 @@
 # .github/labels.retired.txt. Dependabot cannot create labels itself and
 # comments on its PRs when one is missing. Edit .github/labels.txt to add a
 # label; this runs on push to main or on demand.
-name: Sync Labels
+#
+# Path-filtered on purpose (it is not a pull request check): it runs on a push to main
+# that changes the label files or its script. Set options.alwaysRun { "sync-labels" }
+# to run it on every push to main.
+name: 'Repo: Sync labels'
 'on':
   push:
     branches:
@@ -11,7 +15,7 @@ name: Sync Labels
     - .github/labels.txt
     - .github/labels.retired.txt
     - .github/scripts/sync-labels.sh
-    - .github/workflows/sync-labels.yml
+    - .github/workflows/repo-sync-labels.yml
   workflow_dispatch: {}
 permissions:
   contents: read

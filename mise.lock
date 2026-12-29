@@ -25,6 +25,29 @@ url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_
 url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924893"
 provenance = "github-attestations"
 
+[[tools.betterleaks]]
+version = "1.10.1"
+backend = "aqua:betterleaks/betterleaks"
+specifiers = ["1.10.1"]
+
+[tools.betterleaks."platforms.linux-arm64"]
+checksum = "sha256:62a63199f9f61a6b5e5a6f58f048493db20fbc8c770014f4d903a4d97886e1bf"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237676"
+provenance = "cosign"
+
+[tools.betterleaks."platforms.linux-x64"]
+checksum = "sha256:c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237681"
+provenance = "cosign"
+
+[tools.betterleaks."platforms.macos-arm64"]
+checksum = "sha256:ca91eb3b006f15478411f235b5e2712fb15cea74f6701ebadc2364efe0af1403"
+url = "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/betterleaks/betterleaks/releases/assets/740237732"
+provenance = "cosign"
+
 [[tools.biome]]
 version = "2.5.8"
 backend = "aqua:biomejs/biome"
@@ -56,30 +79,37 @@ specifiers = ["1.3.14"]
 [tools.bun."platforms.linux-arm64"]
 checksum = "sha256:a27ffb63a8310375836e0d6f668ae17fa8d8d18b88c37c821c65331973a19a3b"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-aarch64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418773677"
 
 [tools.bun."platforms.linux-arm64-musl"]
 checksum = "sha256:b98e0ad3625c5c00d1d5b5ff55605c7adddbfae151861e68ade57b2d3b8703bb"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-aarch64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418773678"
 
 [tools.bun."platforms.linux-x64"]
 checksum = "sha256:951ee2aee855f08595aeec6225226a298d3fea83a3dcd6465c09cbccdf7e848f"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418773972"
 
 [tools.bun."platforms.linux-x64-baseline"]
 checksum = "sha256:a063908ae08b7852ca10939bbdc6ceed3ddabce8fb9402dce83d65d73b36e6c7"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418774976"
 
 [tools.bun."platforms.linux-x64-musl"]
 checksum = "sha256:14bd9aedeebf1dba67e8def9531c89bc989ecfdf1de42e5bfcaf1b8cd9294719"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418774605"
 
 [tools.bun."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:56a7d6806cf155536c0178f0ea5fbd098e684fa509ebdb4fc0a7e19fb65382dc"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64-musl-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418774475"
 
 [tools.bun."platforms.macos-arm64"]
 checksum = "sha256:d8b96221828ad6f97ac7ac0ab7e95872341af763001e8803e8267652c2652620"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-aarch64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/418774455"
 
 [[tools."github:agent-sh/agnix"]]
 version = "0.56.6"
@@ -105,26 +135,26 @@ url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/615860121
 provenance = "github-attestations"
 
 [[tools."github:pantheon-org/pantheon-scaffold"]]
-version = "0.6.1"
+version = "0.13.3"
 backend = "github:pantheon-org/pantheon-scaffold"
-specifiers = ["0.6.1"]
+specifiers = ["0.13.3"]
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-arm64"]
-checksum = "sha256:036248c9481e10279de2e58b4b63ade3aec5702b4bad49693e19f2debcd499a3"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold-linux-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/898814906"
+checksum = "sha256:4a15322620e2024dde3395433d74801aac96171f83dbb0bf1a45e7dcee5e95fd"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-linux-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477466"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-x64"]
-checksum = "sha256:a5f27741035b83e2637c94297c5dc101d100b32954a21f42f1a75d187bcfa333"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold-linux-x64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/898814907"
+checksum = "sha256:ce7eedf6f31eccb3d3000f6ade7b6980ebb9dd8d4a7fc1453975828093ca354a"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-linux-x64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477463"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.macos-arm64"]
-checksum = "sha256:c72fa8eeb2470e39989e1f2111da50440546f5def5028c18f68f45c27ce15df2"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.6.1/pantheon-scaffold-darwin-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/898814903"
+checksum = "sha256:28166894dc0ec0a990bfe7c4421d5d555250d9f60f28261c73688ae3494d58aa"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-darwin-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477469"
 provenance = "github-attestations"
 
 [[tools.hk]]

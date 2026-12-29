@@ -69,7 +69,7 @@ fi
   fi
   if [ "$OUTCOME" = leaks ]; then
     echo
-    echo "A secret that reached a commit is in the history: rotate it, then remove it. A false positive is allow-listed in \`.betterleaks.toml\`."
+    echo "A secret that reached a commit is in the history: rotate it, then remove it. A false positive is allow-listed in \`.github/betterleaks.toml\`."
   fi
   echo
   echo "Values are redacted.${RUN_URL:+ ([run](${RUN_URL}))}"

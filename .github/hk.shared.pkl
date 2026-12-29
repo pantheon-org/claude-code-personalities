@@ -1,4 +1,4 @@
-// Rendered by pantheon-scaffold from scaffold.pkl. Do not edit: the runner owns this file and refuses to overwrite a hand edit.
+// Rendered by pantheon-scaffold from the scaffold config. Do not edit: the runner owns this file and refuses to overwrite a hand edit.
 // The steps of the shared hooks. hk.pkl imports this file and adds the repository's own steps.
 // Tools are pinned in .mise.toml; HK_MISE=1 runs each hook under `mise x`.
 module pantheon.hk.shared
@@ -28,9 +28,16 @@ function preCommit(): Mapping<String, hk.Step> = new Mapping<String, hk.Step> {
         check = "command -v shellcheck >/dev/null 2>&1 && shellcheck {{files}}"
     }
     // A staged file under a cache or dependency folder (the list is in the script) fails the commit. The workflow
-    // no-cache-files.yml runs the same script on every tracked file; a deletion being committed is not checked.
+    // ci-no-cache-files.yml runs the same script on every tracked file; a deletion being committed is not checked.
     ["no-cache-files"] {
         check = "bash .github/scripts/check-no-cache-files.sh {{files}}"
+    }
+    // The gate of the secrets builtin on the staged diff: a credential is caught before it is committed. The secret-scan workflow runs the
+    // same scanner over the commits a pull request adds. A machine without betterleaks says so and the commit goes ahead (`mise install` installs it).
+    // A finding fails the commit; allow-list a false positive in .github/betterleaks.toml, which betterleaks reads only when passed with --config.
+    ["betterleaks"] {
+        shell = "sh -c"
+        check = "if command -v betterleaks >/dev/null 2>&1; then config=.github/betterleaks.toml; [ -f $config ] || config=.betterleaks.toml; if [ -f $config ]; then betterleaks git --pre-commit --staged --redact --no-banner --config $config; else betterleaks git --pre-commit --staged --redact --no-banner; fi; else echo 'betterleaks is not installed, so the secret scan was skipped. Install it with: mise install' >&2; fi"
     }
     // Catches workflow mistakes yamllint cannot: unknown keys, bad expressions,
     // `needs:` references, and shell problems inside `run:` blocks. Scoped to

@@ -9,7 +9,7 @@
 # the App installed on it with contents, pull-requests and workflows write: GitHub
 # refuses to update a pull request branch that changes a workflow file without the
 # workflows permission.
-name: Auto-rebase PR branches
+name: 'PR: Auto-rebase branches'
 'on':
   push:
     branches:

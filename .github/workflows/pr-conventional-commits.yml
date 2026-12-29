@@ -3,13 +3,15 @@
 # the changelog. A malformed title produces a wrong bump or no release at all,
 # silently.
 #
+# Runs on every change: the title is the check, and it reads no files from the diff.
+#
 # The allowed types are copied into the regex below from .github/commit-types.txt.
 # The copy is deliberate: this runs on pull_request, which needs no token and no
 # checkout, so it reads only the event payload. GitHub blocks pull_request_target
 # on public repositories by default; set options.conventionalCommitsEvent to
 # pull_request_target to use it. .github/scripts/check-commit-types.sh fails if
 # the copy drifts, and the Commit Types workflow runs that check on pull requests.
-name: Conventional Commit Title
+name: 'PR: Title'
 'on':
   pull_request:
     types:

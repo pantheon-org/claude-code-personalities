@@ -1,0 +1,27 @@
+# Fails the `Release hold` check while the release pull request carries the release-paused label, and passes on
+# every other pull request. Require that check in the ruleset of main to block the merge button of a paused release.
+# Runs on every change: a required check has to report on every pull request.
+name: 'Release: Hold'
+'on':
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    - reopened
+    - labeled
+    - unlabeled
+permissions: {}
+jobs:
+  release-hold:
+    name: Release hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Fail while the release is paused
+      run: |-
+        if [ "$HELD" = true ]; then
+          echo "::error::The release is paused: comment /resume on this pull request to lift the hold."
+          exit 1
+        fi
+      env:
+        HELD: ${{ startsWith(github.head_ref, 'release-please--branches--main') && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'release-paused') }}
