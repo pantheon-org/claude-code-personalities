@@ -134,7 +134,7 @@
     },
     ".github/renovate.json5": {
       "class": "owned",
-      "hash": "ab1536531650412fecc11e845798b0c332ba54f69776cc8675551d53980ea718",
+      "hash": "b63ceda02abe20f2b167987b24670f8d6c5ffc5a4f036ee5262e54e12ae9dc12",
       "builtins": [
         "renovate"
       ]
@@ -527,6 +527,6 @@
     "presets/cache-dirs.pkl": "0b9e823deba85f86d960f3137fd38aea753f2743257576eb90f7ea7233eeca14",
     "presets/gitignore.pkl": "4764de2a08fbe90d935d2b2c2e877cf6d91248315610866a3a42a56f2b8f0a2f",
     "presets/plumber.pkl": "4b8b98a76f240f758053f4268df0c08815b3683bdab001b8656cd3060155d742",
-    "presets/renovate.pkl": "4e0812bcebe74170f3c6957e011951049d7bd9240f8991f343cc69bad6d9f71b"
+    "presets/renovate.pkl": "7dcee9f6b4eb2ee5c8757134aa029c6b7363424b453c4e8e370c22aee19c5ed8"
   }
 }

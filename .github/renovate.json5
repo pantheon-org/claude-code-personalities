@@ -103,7 +103,7 @@
       // The repo already has "Allow auto-merge" enabled and only permits
       // squash merges, so GitHub's native auto-merge (rather than Renovate
       // polling and merging itself) is the right fit — it fires the moment
-      // required checks (ci, ai-hygiene, Plumber) go green.
+      // required checks (the `check` job of ci.yml) go green.
       platformAutomerge: true,
     },
     {
