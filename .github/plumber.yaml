@@ -4,7 +4,7 @@
 # Can be regenerated with: plumber config generate
 #
 # Plumber Score publishing is controlled by the workflow, not this file: the
-# plumber.yml workflow passes score-push: "false", so no public badge is ever
+# scan-analysis.yml passes score-push: "false", so no public badge is ever
 # published. Controls not listed here inherit Plumber's built-in defaults.
 
 version: "2.0"
@@ -31,7 +31,8 @@ github:
     # ===========================================
     # Every third-party action runs with the caller workflow's token and
     # secrets, so vetted sources only. Third-party actions this repo uses:
-    # the mise toolchain installer, Plumber's own action, and release-please.
+    # the mise toolchain installer, Plumber's own action, release-please,
+    # OpenSSF Scorecard and zizmor.
     githubActionMustComeFromAuthorizedSources:
       enabled: true
       trustGithubOfficialActions: true
@@ -41,6 +42,8 @@ github:
         - jdx/mise-action # Installs the pinned mise toolchain (mise.toml)
         - getplumber/plumber # Plumber's own GitHub Action
         - googleapis/release-please-action # Release PR automation
+        - ossf/scorecard-action # OpenSSF Scorecard (scan-scorecard.yml)
+        - zizmorcore/zizmor-action # Workflow security scan (scan-analysis.yml)
 
     # ===========================================
     # Container images must not use forbidden tags

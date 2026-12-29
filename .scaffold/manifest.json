@@ -109,7 +109,7 @@
     },
     ".github/plumber.yaml": {
       "class": "owned",
-      "hash": "5bbe3e7fcc18247b9bef01342e7978d3edfaa5efe2ca77c1a10f06fa5e1b0c30"
+      "hash": "d0f77378cb564c2ffe38f29fd6f59091bf8b9eaaef93c42a6d04c3a0f1d6729d"
     },
     ".github/pull_request_template.md": {
       "class": "owned",
@@ -526,7 +526,7 @@
   "presets": {
     "presets/cache-dirs.pkl": "0b9e823deba85f86d960f3137fd38aea753f2743257576eb90f7ea7233eeca14",
     "presets/gitignore.pkl": "4764de2a08fbe90d935d2b2c2e877cf6d91248315610866a3a42a56f2b8f0a2f",
-    "presets/plumber.pkl": "0d7381b87f4b00b1af3363ed8bb655ea725427192c853ab0f4c8093d3ab26dce",
+    "presets/plumber.pkl": "4b8b98a76f240f758053f4268df0c08815b3683bdab001b8656cd3060155d742",
     "presets/renovate.pkl": "4e0812bcebe74170f3c6957e011951049d7bd9240f8991f343cc69bad6d9f71b"
   }
 }
