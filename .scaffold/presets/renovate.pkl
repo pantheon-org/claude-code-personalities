@@ -10,8 +10,8 @@
 //   // The Renovate GitHub App is already installed org-wide on pantheon-org, so
 //   // this file is all that's needed to activate it here.
 //   // Reference: https://docs.renovatebot.com/configuration-options/
-import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/GenFiles.pkl"
-import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold@0.13.3::sha256:b3ed8a51e86800ba90799a2ef1969e8cfa33e4ee4f643577e547282020a9175a#/Presets.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold@0.13.5::sha256:05617d6207becca12f2951bafedac671069da0c886709e306c19ecbde266b2cb#/GenFiles.pkl"
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold@0.13.5::sha256:05617d6207becca12f2951bafedac671069da0c886709e306c19ecbde266b2cb#/Presets.pkl"
 
 // Cut and join at the match: replaceFirstMapped and replaceLastMapped double the backslashes of what the mapper returns.
 local function edit(text: String, pattern: Regex, with: String, last: Boolean): String =

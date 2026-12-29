@@ -135,26 +135,26 @@ url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/615860121
 provenance = "github-attestations"
 
 [[tools."github:pantheon-org/pantheon-scaffold"]]
-version = "0.13.3"
+version = "0.13.5"
 backend = "github:pantheon-org/pantheon-scaffold"
-specifiers = ["0.13.3"]
+specifiers = ["0.13.5"]
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-arm64"]
-checksum = "sha256:4a15322620e2024dde3395433d74801aac96171f83dbb0bf1a45e7dcee5e95fd"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-linux-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477466"
+checksum = "sha256:55f9884f9cce57f6b990e9f47c77a3f4e89130b18f197f5fabefa24283ebb7e4"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold-linux-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/967486777"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.linux-x64"]
-checksum = "sha256:ce7eedf6f31eccb3d3000f6ade7b6980ebb9dd8d4a7fc1453975828093ca354a"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-linux-x64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477463"
+checksum = "sha256:79652d6424b220eb14658a555532261ff1233ad7cecd5d21bc43c7442ffbb176"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold-linux-x64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/967486772"
 provenance = "github-attestations"
 
 [tools."github:pantheon-org/pantheon-scaffold"."platforms.macos-arm64"]
-checksum = "sha256:28166894dc0ec0a990bfe7c4421d5d555250d9f60f28261c73688ae3494d58aa"
-url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.3/pantheon-scaffold-darwin-arm64"
-url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/964477469"
+checksum = "sha256:1c0b9133c111773063e420ba0060d9c3ed952c998012757c0523084373ddba7f"
+url = "https://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold-darwin-arm64"
+url_api = "https://api.github.com/repos/pantheon-org/pantheon-scaffold/releases/assets/967486752"
 provenance = "github-attestations"
 
 [[tools.hk]]

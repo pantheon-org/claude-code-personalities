@@ -31,7 +31,7 @@ jobs:
     name: PR Agent
     runs-on: ubuntu-latest
     if: github.event.sender.type != 'Bot' && github.event.pull_request.head.repo.fork != true && github.event.pull_request.draft != true && (github.event_name != 'issue_comment' || (github.event.issue.pull_request && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)))
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
     - name: Check for a provider key
       id: key
@@ -62,6 +62,9 @@ jobs:
         config.model: ${{ vars.PR_AGENT_MODEL || 'openai/deepseek-v4.1-flash' }}
         config.fallback_models: '["openai/glm-5.4", "gemini/gemini-3.5-flash", "mistral/mistral-small-2603", "cerebras/gpt-oss-120b"]'
         config.custom_model_max_tokens: '128000'
+        config.ai_timeout: '120'
+        config.retry_same_model_on_timeout: 'false'
+        config.num_retries: '4'
         config.output_run_details: 'true'
         OPENAI.KEY: ${{ secrets.OPENCODE_API_KEY }}
         GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

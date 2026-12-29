@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "packageVersion": "0.13.3",
+  "packageVersion": "0.13.5",
   "files": {
     ".agnix.toml": {
       "class": "owned",
@@ -325,7 +325,7 @@
     },
     ".github/workflows/ci-testing.yml": {
       "class": "owned",
-      "hash": "e62f2d2cd8b04403aeb7aa2ce4304b0670fe70278716d642ec581e5dfcb88545",
+      "hash": "adcdc5c412bbaa094b7d39e1b38ca26a13272fdde9863aec9c43ae01fb9ae258",
       "builtins": [
         "inline-scripts",
         "scaffold-check"
@@ -333,14 +333,14 @@
     },
     ".github/workflows/pr-agent.yml": {
       "class": "owned",
-      "hash": "b109345478731d4f45961a1bbf2372931716d04d47065e1a9b1414519d99337c",
+      "hash": "1e3ac2bc84a888c72a59524105525037af15a7d3018fa854bd4219d3dc13b453",
       "builtins": [
         "pr-agent"
       ]
     },
     ".github/workflows/pr-auto-rebase.yml": {
       "class": "owned",
-      "hash": "15dc766c41981e885018afbcf60b86e2d488f2f5619afb7da988ce9eccdc8c6e",
+      "hash": "7f0b12709e3615a466d5665b3e07af2dea615db6c155387f3b5298e6df194235",
       "builtins": [
         "pr-auto-rebase"
       ]
@@ -368,14 +368,14 @@
     },
     ".github/workflows/release-automerge.yml": {
       "class": "owned",
-      "hash": "2a023a90a20ee0d36701122b54b62276dc1e857bcacc50df8a547a4bbe125110",
+      "hash": "029f797e377b6eba9f9de205cab3d411740eb173f28c03f684c796647beb0d83",
       "builtins": [
         "release-automerge"
       ]
     },
     ".github/workflows/release-command.yml": {
       "class": "owned",
-      "hash": "935f71c902851d7ef73379cf9c9040469368c8cbdb0c55abdb06ec9385cc0e7f",
+      "hash": "35df53f8f41bfcc56fb7694ae0bf0e78b890a0b45c4692ef82a7d4907f2cf37f",
       "builtins": [
         "release-automerge"
       ]
@@ -389,7 +389,7 @@
     },
     ".github/workflows/release-please.yml": {
       "class": "owned",
-      "hash": "ae3d96e5c5c31470a18f55ce83a4b3b6d051e766104715e2a84a9daae8da2a9d",
+      "hash": "bc988c45e12eb203f5b84f0d533f4d40c0d24fff991a63ed1448bf04b2012717",
       "builtins": [
         "release-please"
       ]
@@ -403,14 +403,14 @@
     },
     ".github/workflows/repo-telemetry.yml": {
       "class": "owned",
-      "hash": "b133e3e9fbdb5fa29d9f52b5554a19e85d603f5c7892dbb477510022ecab6d81",
+      "hash": "dd837e928b53937b902062a627d55de07391786a642ae788f312b46d85c17694",
       "builtins": [
         "telemetry"
       ]
     },
     ".github/workflows/scan-analysis.yml": {
       "class": "owned",
-      "hash": "7606f99eb011cb65c4a7da9c90fafebfc9194bfeb60672a6fc00acae7fb4fbba",
+      "hash": "dcd91f8102b08bd455c0228cc72c9bee1436eb2a610c2bff66de85548e4d1b2f",
       "builtins": [
         "zizmor",
         "agnix",
@@ -439,7 +439,7 @@
     },
     ".mise.toml": {
       "class": "owned",
-      "hash": "1dbc461c53f28e65cdbaffa835433a720be44a9b1b230b67533d632d860ecfa4",
+      "hash": "24853b0b5744541438d8109ad9944ed85f1041a77c4a95d70623cd5bb30e8d15",
       "builtins": [
         "mise"
       ]
@@ -524,9 +524,9 @@
     }
   },
   "presets": {
-    "presets/cache-dirs.pkl": "0b9e823deba85f86d960f3137fd38aea753f2743257576eb90f7ea7233eeca14",
-    "presets/gitignore.pkl": "4764de2a08fbe90d935d2b2c2e877cf6d91248315610866a3a42a56f2b8f0a2f",
-    "presets/plumber.pkl": "4b8b98a76f240f758053f4268df0c08815b3683bdab001b8656cd3060155d742",
-    "presets/renovate.pkl": "7dcee9f6b4eb2ee5c8757134aa029c6b7363424b453c4e8e370c22aee19c5ed8"
+    "presets/cache-dirs.pkl": "5446a9658cc8d0f18783d0e489c8a9e271958d2837b581510be6d73bcc16339f",
+    "presets/gitignore.pkl": "aaf3195a3c9df57193bbf9a7bb82efb9f0dce8330c076168bcebb2845d207e4e",
+    "presets/plumber.pkl": "8b73033b273a8dd7383797ba5533d198e60f39b38e60705beeeeccf0104c7297",
+    "presets/renovate.pkl": "e20e8b962e65460e3cb4b41237095736e32049f19368ed7792e8515d04639fcd"
   }
 }

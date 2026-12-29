@@ -27,7 +27,7 @@ biome = "2.5.8"
 # Lints skill frontmatter and agent files. Pinned in the scaffold package (Tools.pkl).
 "github:agent-sh/agnix" = "0.56.6"
 # The scaffold runner, released together with the package that rendered this file.
-"github:pantheon-org/pantheon-scaffold" = "0.13.3"
+"github:pantheon-org/pantheon-scaffold" = "0.13.5"
 
 [settings]
 # Refuse tool releases younger than a week when resolving versions.
