@@ -18,6 +18,8 @@ options {
   releaseAutomerge = "variable"
   // No Dependency Dashboard issue, as before the upgrade.
   dependencyDashboard = false
+  // Named, because `upgrade` does not see the Renovate file with "auto" and then rejects the Renovate Preset (pantheon-scaffold issue 942).
+  updater = "renovate"
   // Renovate leaves the action pins alone, as before the upgrade.
   dependabotGithubActions = "off"
 }
