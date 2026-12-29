@@ -4,7 +4,7 @@
 #
 # Builds comment.md, the body of the "## agnix" pull request comment, from the agnix
 # output and the introduced-errors list.
-# Run by .github/workflows/agnix.yml from the workspace root.
+# Run by the agnix job from the workspace root.
 # Reads:  agnix.json, introduced-errors.txt, tracked-issues.md (optional)
 # Env:    AGNIX_VERSION
 # Writes: comment.md

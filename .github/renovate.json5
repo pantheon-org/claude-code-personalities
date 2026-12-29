@@ -3,15 +3,21 @@
 // Minor and patch bumps are grouped into one pull request per ecosystem; major
 // bumps are raised individually so breaking changes are reviewed alone. Renovate
 // is off for the files the scaffold renders, whose pins move with the scaffold.
-// Needs the Renovate GitHub App on the repository.
+// Needs the Renovate GitHub App on the repository. Full mode overrides the
+// silent mode the hosted app can run in, and the dependencyDashboard setting
+// keeps its Dependency Dashboard issue pinned (Renovate 45 or later).
 //
 // Rendered by pantheon-scaffold (options.updater). Do not edit it: change it with
-// a preset (Presets.amendFile) in scaffold.pkl.
+// a preset (Presets.amendFile) in the scaffold config.
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
   ],
+  "mode": "full",
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "semanticCommits": "enabled",
   schedule: ['* 6-9 * * 1'],
   "minimumReleaseAge": "7 days",
@@ -28,33 +34,32 @@
     {
       "description": "The files the scaffold renders: their pins move with the scaffold (upgrade), and an edit here is drift.",
       "matchFileNames": [
-        ".github/workflows/plumber.yml",
-        ".github/workflows/sync-labels.yml",
-        ".github/workflows/secret-scan.yml",
-        ".github/workflows/agent-docs.yml",
+        ".github/workflows/repo-sync-labels.yml",
+        ".github/workflows/scan-secrets.yml",
         ".github/workflows/pr-auto-rebase.yml",
+        ".github/workflows/pr-conflict-label.yml",
         ".github/workflows/release-automerge.yml",
-        ".github/workflows/commit-types.yml",
-        ".github/workflows/conventional-commits.yml",
-        ".github/workflows/telemetry.yml",
+        ".github/workflows/release-command.yml",
+        ".github/workflows/release-hold.yml",
+        ".github/workflows/ci-commit-types.yml",
+        ".github/workflows/pr-conventional-commits.yml",
+        ".github/workflows/repo-telemetry.yml",
         ".github/workflows/release-please.yml",
-        ".github/workflows/zizmor.yml",
-        ".github/workflows/scorecard.yml",
-        ".github/workflows/agnix.yml",
-        ".github/workflows/aislop.yml",
+        ".github/workflows/scan-scorecard.yml",
+        ".github/workflows/scan-analysis.yml",
         ".github/workflows/pr-agent.yml",
-        ".github/workflows/inline-scripts.yml",
-        ".github/workflows/no-cache-files.yml",
-        ".github/workflows/scaffold-check.yml",
-        ".github/workflows/upgrade-scaffold.yml",
-        ".mise.toml"
+        ".github/workflows/ci-testing.yml",
+        ".github/workflows/ci-no-cache-files.yml",
+        ".github/workflows/pr-checks-summary.yml",
+        ".github/workflows/repo-upgrade-scaffold.yml",
+        ".mise.toml",
+        ".scaffold/mise/mise.toml"
       ],
       "enabled": false
     },
     {
-      "description": "Archived material and test fixtures are not product dependencies: Renovate leaves them alone.",
+      "description": "Test fixtures are not product dependencies: Renovate leaves them alone.",
       "matchFileNames": [
-        "archive/**",
         "**/fixtures/**",
         "**/__fixtures__/**",
         "**/testdata/**"
@@ -98,7 +103,7 @@
       // The repo already has "Allow auto-merge" enabled and only permits
       // squash merges, so GitHub's native auto-merge (rather than Renovate
       // polling and merging itself) is the right fit — it fires the moment
-      // required checks (ci, ai-hygiene, Plumber) go green.
+      // required checks (the `check` job of ci.yml) go green.
       platformAutomerge: true,
     },
     {

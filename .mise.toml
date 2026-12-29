@@ -18,6 +18,8 @@ pkl = "latest"
 yq = "latest"
 jq = "latest"
 shellcheck = "latest"
+# Scans the staged diff for committed secrets (the pre-commit step of hk.shared.pkl) and the commits a pull request adds. Pinned in the scaffold package (Tools.pkl).
+betterleaks = "1.10.1"
 # Lints the Markdown; the repository owns its markdownlint configuration. Pinned in the scaffold package (Tools.pkl).
 "npm:markdownlint-cli2" = "0.24.2"
 # Checks and formats JavaScript, TypeScript and JSON; the repository owns biome.json. Pinned in the scaffold package (Tools.pkl).
@@ -25,7 +27,7 @@ biome = "2.5.8"
 # Lints skill frontmatter and agent files. Pinned in the scaffold package (Tools.pkl).
 "github:agent-sh/agnix" = "0.56.6"
 # The scaffold runner, released together with the package that rendered this file.
-"github:pantheon-org/pantheon-scaffold" = "0.6.1"
+"github:pantheon-org/pantheon-scaffold" = "0.13.5"
 
 [settings]
 # Refuse tool releases younger than a week when resolving versions.

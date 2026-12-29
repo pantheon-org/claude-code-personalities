@@ -19,4 +19,5 @@ Evidence and caveats, for example:
 - What is left for a later change, and anything deliberately different.
 -->
 
-Refs #
+<!-- Closes #N when this pull request finishes the issue. Refs #N only for a Feature, or with a Remaining: line naming the criteria left. -->
+Closes #

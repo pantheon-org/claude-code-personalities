@@ -1,0 +1,81 @@
+# Answers /pause, /resume and /release on the release pull request, from a person with write access.
+# /pause holds the release with the release-paused label, /resume lifts the hold, and /release runs
+# release-automerge.sh now, with all of its gates. Needs the secret GH_APP_PRIVATE_KEY.
+name: 'Release: Commands'
+'on': # zizmor: ignore[dangerous-triggers] runs the default branch's script only, for a person with write access; comment text is passed by env and only matched
+  issue_comment:
+    types:
+    - created
+permissions: {}
+jobs:
+  hold:
+    name: Pause or resume the release
+    runs-on: ubuntu-latest
+    if: github.event.issue.pull_request && github.event.sender.type != 'Bot' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && (startsWith(github.event.comment.body, '/pause') || startsWith(github.event.comment.body, '/resume'))
+    permissions:
+      contents: read
+      pull-requests: write
+    timeout-minutes: 5
+    steps:
+    - name: Mint pantheon-ai-bot token
+      id: app-token
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: Iv23ligzn16vkDCWfHgc
+        private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        permission-contents: write
+        permission-pull-requests: write
+    - name: Checkout scripts
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        sparse-checkout: .github/scripts
+    - name: Answer the command
+      run: bash .github/scripts/release-command.sh
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        REPLY_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.issue.number }}
+        SENDER: ${{ github.event.sender.login }}
+        COMMENT_BODY: ${{ github.event.comment.body }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  release:
+    name: Release now
+    runs-on: ubuntu-latest
+    if: github.event.issue.pull_request && github.event.sender.type != 'Bot' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && (startsWith(github.event.comment.body, '/release'))
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: read
+      statuses: read
+      actions: read
+    concurrency:
+      group: release-automerge
+      cancel-in-progress: false
+    timeout-minutes: 30
+    steps:
+    - name: Mint pantheon-ai-bot token
+      id: app-token
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: Iv23ligzn16vkDCWfHgc
+        private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+        permission-contents: write
+        permission-pull-requests: write
+    - name: Checkout scripts
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        sparse-checkout: .github/scripts
+    - name: Answer the command
+      run: bash .github/scripts/release-command.sh
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        REPLY_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.issue.number }}
+        SENDER: ${{ github.event.sender.login }}
+        COMMENT_BODY: ${{ github.event.comment.body }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        CHECKS_TOKEN: ${{ github.token }}

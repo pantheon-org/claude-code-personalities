@@ -1,0 +1,44 @@
+// Written by `pantheon-scaffold init`. From here on `pantheon-scaffold upgrade` edits the amends line and the imports of the package, and everything else is yours.
+amends "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold@0.13.5::sha256:05617d6207becca12f2951bafedac671069da0c886709e306c19ecbde266b2cb#/Config.pkl"
+
+import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0.13.5/pantheon-scaffold@0.13.5::sha256:05617d6207becca12f2951bafedac671069da0c886709e306c19ecbde266b2cb#/Builtins.pkl"
+import "presets/cache-dirs.pkl" as preset3
+import "presets/gitignore.pkl" as preset0
+import "presets/plumber.pkl" as preset1
+import "presets/renovate.pkl" as preset2
+
+options {
+  ecosystem = "typescript"
+  skills = false
+  binary = false
+  markdownlint = true
+  biome = true
+  telemetry = true
+  // The release pull request is merged by a person, as before the upgrade (the package default is now "always").
+  releaseAutomerge = "variable"
+  // No Dependency Dashboard issue, as before the upgrade.
+  dependencyDashboard = false
+  // Named, because `upgrade` does not see the Renovate file with "auto" and then rejects the Renovate Preset (pantheon-scaffold issue 942).
+  updater = "renovate"
+  // Renovate leaves the action pins alone, as before the upgrade.
+  dependabotGithubActions = "off"
+}
+
+presets {
+  "presets/cache-dirs.pkl"
+  "presets/gitignore.pkl"
+  "presets/plumber.pkl"
+  "presets/renovate.pkl"
+}
+
+workflows { ...Builtins.standardWorkflows(options) }
+
+local standard = new Mapping {
+  ...Builtins.standardFiles(options)
+  ...Builtins.baseFiles(options)
+  ...Builtins.toolingFiles(options)
+  ...Builtins.miseFiles(options)
+  ...Builtins.hkFiles(options)
+}
+
+files = preset3.apply(preset2.apply(preset1.apply(preset0.apply(standard))))

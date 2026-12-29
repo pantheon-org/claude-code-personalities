@@ -1,7 +1,7 @@
 # agnix lints agent skills and config files against Claude Code's documented formats:
 # frontmatter fields and values, allowed-tools names, broken links, leaked
 # tool-call markup. Run: agnix -c .agnix.toml .
-# CI (.github/workflows/agnix.yml) fails a pull request only on an error it
+# CI (the agnix job) fails a pull request only on an error it
 # introduces. Never run agnix with --fix: its autofixes have changed instruction
 # meaning and corrupted files in testing.
 # Ported from pantheon-org/tekhne.

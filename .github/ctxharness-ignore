@@ -1,0 +1,34 @@
+# Names that ctxharness scan reads as paths in the agent docs, but that are not paths in this repository: a glob, a file extension, a
+# gitignored folder, a file of another repository. One name per line, exactly as it appears between backticks in the doc; # starts a comment.
+# Read by the agent-docs workflow (.github/scripts/ctxharness-report.sh). Seeded once by pantheon-scaffold: this file belongs to the repository.
+
+# Workflows named without their folder. .github/ctxharness.yml checks the full paths.
+bundle.yml
+ci.yml
+ci-testing.yml
+release-please.yml
+scan-analysis.yml
+# Instruction files named without their folder. .github/ctxharness.yml checks the full paths.
+follow-up-triage.md
+planning-flow.md
+rule-of-three.md
+theme-vocabulary.md
+typescript-standards.md
+value-rubric.md
+ways-of-working.md
+# A file name, globs, extensions and a method name.
+SKILL.md
+data/*.json
+src/**/*.test.ts
+.js
+.ts
+.strict()
+# AGENTS.md says that these do not exist here, or that they live outside the repository.
+.aislop/
+.aislop/config.yml
+.aislop/rules.yaml
+.context/
+.context/learnings|follow-ups|plans/
+docs/RISK_REGISTER.md
+docs/TECH_DEBT.md
+AISLOP.md

@@ -3,19 +3,25 @@ import "package://github.com/jdx/hk/releases/download/v1.56.0/hk@1.56.0#/Builtin
 
 // Shared with pre-push as a final check-only gate before code leaves the
 // machine (e.g. a commit made with --no-verify, or on another machine).
-// ctxharness is deliberately NOT included here: .ctxharness.yml now exists
+// ctxharness is deliberately NOT included here: .github/ctxharness.yml exists
 // with tailored assertions and passes, but wiring doc-drift detection into a
-// blocking local gate is a separate decision from having the ai-hygiene.yml
+// blocking local gate is a separate decision from having the scan-analysis.yml
 // report be accurate — it stays advisory-only in CI for now.
 local hygieneChecks = new Mapping<String, Step> {
     ["typecheck"] = (Builtins.tsc) {
         check = "bunx tsc --noEmit -p {{workspace_indicator}}"
     }
     ["lint"] = Builtins.biome
-    ["markdown"] = Builtins.markdown_lint
+    // Rendered by pantheon-scaffold, so a fix here would be drift: the template starts with a level 2 heading
+    // and the rendered workflows end without a newline.
+    ["markdown"] = (Builtins.markdown_lint) {
+        exclude = List(".github/pull_request_template.md")
+    }
     ["actionlint"] = Builtins.actionlint
     ["trailing-whitespace"] = Builtins.trailing_whitespace
-    ["end-of-file-fixer"] = Builtins.newlines
+    ["end-of-file-fixer"] = (Builtins.newlines) {
+        exclude = List(".github/workflows/{ci,pr,release,repo,scan}-*.yml")
+    }
     ["check-merge-conflict"] = Builtins.check_merge_conflict
     ["check-added-large-files"] = Builtins.check_added_large_files
     ["check-case-conflict"] = Builtins.check_case_conflict

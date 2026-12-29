@@ -38,7 +38,7 @@ run = "node dist/install.mjs"
 
 [tasks.ctx]
 description = "Check AI instruction files (AGENTS.md/CLAUDE.md) for drift"
-run = "ctxharness run --no-trend"
+run = "ctxharness run --no-trend --config .github/ctxharness.yml"
 
 [tasks."slop:check"]
 description = "Run the aislop quality gate over the whole repo"

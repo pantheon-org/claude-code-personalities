@@ -1,3 +1,5 @@
-# name|color|description  (synced by .github/workflows/sync-labels.yml)
+# name|color|description  (synced by .github/workflows/repo-sync-labels.yml)
 dependencies|0366d6|Pull requests that update a dependency file
 github-actions|000000|Pull requests that update GitHub Actions code
+conflict|b60205|The pull request has a merge conflict with its base branch
+release-paused|fbca04|The release pull request is held: comment /resume to release it

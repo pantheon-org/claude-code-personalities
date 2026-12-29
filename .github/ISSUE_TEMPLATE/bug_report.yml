@@ -21,7 +21,7 @@ body:
       label: Steps to reproduce
       description: The smallest sequence that shows it, with the exact command.
       placeholder: |
-        1. Run `mise x -- pantheon-scaffold render scaffold.pkl`
+        1. Run `mise x -- pantheon-scaffold render`
         2. Observe the exit code and the message
     validations:
       required: true

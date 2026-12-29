@@ -6,16 +6,23 @@
 #     path in this repository (a glob, an extension, a gitignored folder) is not reported.
 #   - `ctxharness run` checks the assertions in the config, when it exists.
 #
+# When CTXHARNESS_STATE_DIR is set, the script also leaves, for each kind of finding (scan, run), KIND.status (drift, pass or unchecked) and
+# KIND.log there, for ctxharness-file-issues.sh to keep one tracked issue per kind.
+#
 # The report is advisory: this script exits 0 whatever ctxharness finds, and says what it found in a ::warning:: line.
 #
-# Environment: CTXHARNESS_VERSION (required); CTXHARNESS_CONFIG (default .ctxharness.yml); CTXHARNESS_IGNORE (default .ctxharness-ignore,
-# one name per line, # starts a comment); CTXHARNESS_DOCS (default "AGENTS.md CLAUDE.md"); RUN_URL (optional, linked from the report).
+# Environment: CTXHARNESS_VERSION (required); CTXHARNESS_BIN (default ctxharness, on the PATH); CTXHARNESS_CONFIG (default .ctxharness.yml); CTXHARNESS_IGNORE (default .ctxharness-ignore,
+# one name per line, # starts a comment); CTXHARNESS_DOCS (default "AGENTS.md CLAUDE.md"); RUN_URL (optional, linked from the report);
+# CTXHARNESS_STATE_DIR (optional, see above).
 set -uo pipefail
 
 out="${1:-comment.md}"
 version="${CTXHARNESS_VERSION:?CTXHARNESS_VERSION is required}"
-config="${CTXHARNESS_CONFIG:-.ctxharness.yml}"
-ignore="${CTXHARNESS_IGNORE:-.ctxharness-ignore}"
+# A consumer keeps both under .github/; a repository that keeps its own has them at the root.
+config="${CTXHARNESS_CONFIG:-.github/ctxharness.yml}"
+[ -n "${CTXHARNESS_CONFIG:-}" ] || [ -f "$config" ] || config=.ctxharness.yml
+ignore="${CTXHARNESS_IGNORE:-.github/ctxharness-ignore}"
+[ -n "${CTXHARNESS_IGNORE:-}" ] || [ -f "$ignore" ] || ignore=.ctxharness-ignore
 docs="${CTXHARNESS_DOCS:-AGENTS.md CLAUDE.md}"
 work=".ctxharness-scan"
 scan_log="$(mktemp)"
@@ -23,7 +30,9 @@ run_log="$(mktemp)"
 max_bytes=30000
 trap 'rm -rf "$work" "$scan_log" "$run_log"' EXIT
 
-ctxharness() { NO_COLOR=1 npx --yes "ctxharness@${version}" "$@"; }
+# The copy the workflow installed from its lockfile; without CTXHARNESS_BIN, the one on the PATH. Nothing is downloaded here.
+bin="${CTXHARNESS_BIN:-ctxharness}"
+ctxharness() { NO_COLOR=1 command "$bin" "$@"; }
 
 # A copy of the doc with every ignored name un-backticked, so scan does not read it as a path claim.
 filtered_copy() {
@@ -46,19 +55,22 @@ filtered_copy() {
 
 scanned=0
 problems=0
+scan_problems=0
+run_problems=0
 for doc in $docs; do
   [ -f "$doc" ] || continue
   scanned=$((scanned + 1))
   copy="$(filtered_copy "$doc")"
-  ctxharness scan "$copy" >>"$scan_log" 2>&1 || problems=$((problems + 1))
+  ctxharness scan "$copy" >>"$scan_log" 2>&1 || scan_problems=$((scan_problems + 1))
 done
 sed -i -e "s#${work}/##g" -e '/^Tip: /d' "$scan_log"
 
 ran=false
 if [ -f "$config" ]; then
   ran=true
-  ctxharness run --config "$config" --no-trend >"$run_log" 2>&1 || problems=$((problems + 1))
+  ctxharness run --config "$config" --no-trend >"$run_log" 2>&1 || run_problems=$((run_problems + 1))
 fi
+problems=$((scan_problems + run_problems))
 
 if [ "$scanned" -eq 0 ] && [ "$ran" = false ]; then
   outcome=skipped
@@ -70,6 +82,22 @@ else
   outcome=drift
   verdict="**DRIFT**: ctxharness ${version} reported a path, command or version in the agent docs that no longer holds, or could not run."
 fi
+
+# leave_state <kind> <checked?> <problems>: the status and log of one kind, for the issue-filing script.
+leave_state() {
+  [ -n "${CTXHARNESS_STATE_DIR:-}" ] || return 0
+  local state=unchecked
+  if [ "$2" = true ]; then
+    if [ "$3" -eq 0 ]; then state=pass; else state=drift; fi
+  fi
+  mkdir -p "$CTXHARNESS_STATE_DIR"
+  echo "$state" >"$CTXHARNESS_STATE_DIR/$1.status"
+  cat "$4" >"$CTXHARNESS_STATE_DIR/$1.log"
+}
+scan_checked=false
+if [ "$scanned" -gt 0 ]; then scan_checked=true; fi
+leave_state scan "$scan_checked" "$scan_problems" "$scan_log"
+leave_state run "$ran" "$run_problems" "$run_log"
 
 run_link=""
 if [ -n "${RUN_URL:-}" ]; then run_link=" ([run](${RUN_URL}))"; fi

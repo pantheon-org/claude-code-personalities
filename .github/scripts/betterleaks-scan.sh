@@ -9,7 +9,7 @@
 # The range is BASE..HEAD. When BASE is empty, all zeros (a new branch) or not in the
 # clone (a force push), it falls back to every commit reachable from HEAD.
 #
-# The repository's .betterleaks.toml is passed with --config when there is one;
+# The repository's .github/betterleaks.toml (or a root .betterleaks.toml) is passed with --config when there is one;
 # betterleaks does not load it on its own.
 #
 # Usage:  betterleaks-scan.sh
@@ -40,7 +40,12 @@ else
 fi
 
 config=()
-if [ -f .betterleaks.toml ]; then config=(--config .betterleaks.toml); fi
+for file in .github/betterleaks.toml .betterleaks.toml; do
+  if [ -f "$file" ]; then
+    config=(--config "$file")
+    break
+  fi
+done
 
 betterleaks git . --no-banner --redact --exit-code "$LEAK_EXIT" --report-format json --report-path "$REPORT" \
   ${config[@]+"${config[@]}"} ${log_opts[@]+"${log_opts[@]}"}
