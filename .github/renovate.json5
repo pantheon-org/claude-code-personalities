@@ -20,6 +20,14 @@
   },
   "semanticCommits": "enabled",
   schedule: ['* 6-9 * * 1'],
+  // The bun manager does not record locked versions, so Renovate skips updates that
+  // are already inside a caret range. This refreshes bun.lock instead. It can change
+  // dist/, so a person merges it.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ['* 6-9 * * 1'],
+    "automerge": false
+  },
   "minimumReleaseAge": "7 days",
   "prConcurrentLimit": 5,
   "labels": [

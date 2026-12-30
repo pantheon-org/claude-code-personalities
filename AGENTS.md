@@ -56,6 +56,7 @@ A Claude Code plugin: a `SessionStart` hook injects a character personality into
 
 - Package manager/runtime: Bun. Tool versions pinned in `mise.toml`; run `mise install` once after cloning (also triggers `hk install --mise` via a `postinstall` hook).
 - Commands:
+  - `bun install` — install JS dependencies from the committed `bun.lock`; commit the lockfile with any dependency change, because CI uses `--frozen-lockfile` and `vite` or `zod` versions change the output in `dist/`
   - `bunx tsc --noEmit` — type-check
   - `biome check src/` (add `--write` to fix) — lint/format
   - `mise run test` (or `bun test`) — run the unit test suite (`src/**/*.test.ts`)
