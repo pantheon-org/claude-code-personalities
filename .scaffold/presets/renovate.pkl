@@ -37,6 +37,14 @@ function apply(files: Mapping<String, GenFiles.GenFile>): Mapping<String, GenFil
       let (c2 = edit(c1, Regex(#"(?s)\n  "schedule": .*?,\n(?=  ")"#), #"""
 
   schedule: ['* 6-9 * * 1'],
+  // The bun manager does not record locked versions, so Renovate skips updates that
+  // are already inside a caret range. This refreshes bun.lock instead. It can change
+  // dist/, so a person merges it.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ['* 6-9 * * 1'],
+    "automerge": false
+  },
 
 """#, false))
       let (c3 = edit(c2, Regex(#"\n    \}\n  \]\n\}\n$"#), #"""

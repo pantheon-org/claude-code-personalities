@@ -154,7 +154,7 @@ mise run build
 mise run install:plugin
 ```
 
-`mise install` triggers a `postinstall` hook that runs `hk install --mise` automatically, registering the pre-commit git hook so it invokes hooks via `mise x` (no shell activation required for mise-managed tools to resolve). If you have `mise activate` wired into your shell, entering the project directory also runs an `enter` hook (`mise install; bun install`) that keeps tool versions and JS dependencies up to date automatically.
+`mise install` triggers a `postinstall` hook that runs `hk install --mise` automatically, registering the pre-commit git hook so it invokes hooks via `mise x` (no shell activation required for mise-managed tools to resolve). If you have `mise activate` wired into your shell, entering the project directory also runs an `enter` hook (`mise install; bun install`) that installs the pinned tool versions and the JS dependencies from `bun.lock` automatically.
 
 `mise run install:plugin` does two things:
 
@@ -183,7 +183,7 @@ The registered hook points to your local `dist/` directory. After making source 
 Tool versions (bun, node, hk, biome, markdownlint) are managed by [mise](https://mise.jdx.dev) via `mise.toml`. Run `mise install` once after cloning to install them — this also triggers `hk install --mise` via a `postinstall` hook.
 
 ```bash
-bun install                    # install JS dependencies
+bun install                    # install JS dependencies from bun.lock
 mise run build                 # compile TypeScript → dist/ via Vite
 mise run install:plugin        # seed personality data + skill symlink (first run only)
 bunx tsc --noEmit               # type-check without emitting
@@ -192,6 +192,8 @@ markdownlint "**/*.md"          # lint markdown (add --fix to auto-fix)
 ```
 
 Source lives in `src/`, compiled output goes to `dist/` (gitignored locally; committed to `main` by the `bundle.yml` CI workflow).
+
+`bun.lock` is committed, and CI installs from it with `bun install --frozen-lockfile`, so a new release of a build tool does not change `dist/`. After changing a dependency in `package.json`, run `bun install` and commit `bun.lock` with it. Renovate refreshes the lockfile weekly in a pull request that a person merges; `bundle.yml` then rebuilds `dist/`.
 
 Pre-commit hooks (via [hk](https://hk.jdx.dev), configured in `hk.pkl`) run `typecheck`, biome lint, markdownlint, actionlint, `aislop`, and a set of generic hygiene checks (trailing whitespace, EOF newline, merge-conflict markers, large files, case conflicts, private keys, executable shebangs, mixed line endings) — all with auto-fix where available — using hk's own builtin steps, gated to only run when a staged file matches. The same checks run again at pre-push, check-only (no auto-fix), as a final gate before code leaves the machine — e.g. a commit made with `--no-verify`, or on another machine. `hk.pkl` calls tools directly (no `mise run` indirection); resolving them without shell activation relies on the git hook being installed with `hk install --mise`, which `mise install`'s `postinstall` hook does automatically. Markdown rule config lives in `.markdownlint.yaml`; ignored paths live in `.markdownlintignore`. `dist/` is built exclusively by CI.
 
