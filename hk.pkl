@@ -18,7 +18,10 @@ local hygieneChecks = new Mapping<String, Step> {
         exclude = List(".github/pull_request_template.md")
     }
     ["actionlint"] = Builtins.actionlint
-    ["trailing-whitespace"] = Builtins.trailing_whitespace
+    // CI commits the built files in dist/ and they are gitignored, so a fix here cannot be staged again.
+    ["trailing-whitespace"] = (Builtins.trailing_whitespace) {
+        exclude = List("dist/**")
+    }
     ["end-of-file-fixer"] = (Builtins.newlines) {
         exclude = List(".github/workflows/{ci,pr,release,repo,scan}-*.yml")
     }
