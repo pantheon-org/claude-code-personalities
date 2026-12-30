@@ -4,7 +4,7 @@ import { copyFileSync as t, existsSync as n, mkdirSync as r, readFileSync as i, 
 import { dirname as s, join as c, resolve as l } from "node:path";
 import { fileURLToPath as u } from "node:url";
 import { homedir as d } from "node:os";
-//#region src/lib/paths.ts
+// src/lib/paths.ts
 function f() {
 	return process.env.HOME ?? process.env.USERPROFILE ?? d();
 }
@@ -20,86 +20,69 @@ function h() {
 function g() {
 	return c(p(), "personality-state.json");
 }
-function _() {
-	return c(m(), "seeded.json");
-}
-function v() {
-	let e = h();
-	return [c(f(), ".config/claude/personalities/data"), c(f(), ".claude/personalities/data")].filter((t) => t !== e);
-}
-function y() {
-	let e = g();
-	return [c(f(), ".config/claude/personality-state.json"), c(f(), ".claude/personality-state.json")].filter((t) => t !== e);
-}
-//#endregion
-//#region src/install.ts
-var b = l(s(u(import.meta.url)), ".."), x = c(b, "data"), S = process.env.CLAUDE_PLUGIN_HASHES_FILE ?? c(b, "schema", "shipped-hashes.json"), C = process.argv.includes("--force"), w = h(), T = _(), E = g();
-function D(e) {
+// src/install.ts
+var _ = l(s(u(import.meta.url)), ".."), v = c(_, "data"), y = process.env.CLAUDE_PLUGIN_HASHES_FILE ?? c(_, "schema", "shipped-hashes.json"), b = process.argv.includes("--force"), x = h(), S = c(m(), "seeded.json"), C = g();
+function w(e) {
 	return n(e) ? a(e).filter((e) => e.endsWith(".json")) : [];
 }
-function O(t) {
+function T(t) {
 	return e("sha256").update(i(t, "utf8"), "utf8").digest("hex");
 }
-function k() {
+if (r(x, { recursive: !0 }), w(x).length === 0) {
+	let e = function() {
+		let e = h();
+		return [c(f(), ".config/claude/personalities/data"), c(f(), ".claude/personalities/data")].filter((t) => t !== e);
+	}().find((e) => w(e).length > 0);
+	if (e) {
+		for (let n of w(e)) t(c(e, n), c(x, n));
+		console.log(`Migrated personalities from ${e} to ${x}`);
+	}
+	let i = function() {
+		let e = g();
+		return [c(f(), ".config/claude/personality-state.json"), c(f(), ".claude/personality-state.json")].filter((t) => t !== e);
+	}().find((e) => n(e));
+	i && !n(C) && (r(s(C), { recursive: !0 }), t(i, C), console.log(`Migrated active personality from ${i}`));
+}
+var E = function() {
 	if (!n(S)) return {};
 	try {
-		return JSON.parse(i(S, "utf8"));
-	} catch {
-		return {};
-	}
-}
-function A() {
-	if (!n(T)) return {};
-	try {
-		let e = JSON.parse(i(T, "utf8"));
+		let e = JSON.parse(i(S, "utf8"));
 		return e?.files && typeof e.files == "object" ? e.files : Array.isArray(e?.seeded) ? Object.fromEntries(e.seeded.map((e) => [e, ""])) : {};
 	} catch {
 		return {};
 	}
-}
-function j(e) {
-	r(m(), { recursive: !0 });
-	let t = Object.fromEntries(Object.entries(e).sort(([e], [t]) => e.localeCompare(t)));
-	o(T, `${JSON.stringify({
-		version: 2,
-		files: t
-	}, null, 2)}\n`);
-}
-if (r(w, { recursive: !0 }), D(w).length === 0) {
-	let e = v().find((e) => D(e).length > 0);
-	if (e) {
-		for (let n of D(e)) t(c(e, n), c(w, n));
-		console.log(`Migrated personalities from ${e} to ${w}`);
+}(), D = function() {
+	if (!n(y)) return {};
+	try {
+		return JSON.parse(i(y, "utf8"));
+	} catch {
+		return {};
 	}
-	let i = y().find((e) => n(e));
-	i && !n(E) && (r(s(E), { recursive: !0 }), t(i, E), console.log(`Migrated active personality from ${i}`));
+}(), O = new Set(w(x)), k = w(v), A = [], j = [], M = [], N = [];
+function P(e, t) {
+	return E[e] && E[e] === t ? !0 : (D[e] ?? []).includes(t);
 }
-var M = A(), N = k(), P = new Set(D(w)), F = D(x), I = [], L = [], R = [], z = [];
-function B(e, t) {
-	return M[e] && M[e] === t ? !0 : (N[e] ?? []).includes(t);
-}
-for (let e of F) {
-	let n = c(w, e), r = O(c(x, e));
-	if (!P.has(e)) {
-		if (e in M && !C) {
-			z.push(e);
+for (let e of k) {
+	let n = c(x, e), r = T(c(v, e));
+	if (!O.has(e)) {
+		if (e in E && !b) {
+			N.push(e);
 			continue;
 		}
-		t(c(x, e), n), M[e] = r, I.push(e);
+		t(c(v, e), n), E[e] = r, A.push(e);
 		continue;
 	}
-	let i = O(n);
-	if (i === r) {
-		M[e] = r;
-		continue;
-	}
-	if (C || B(e, i)) {
-		t(c(x, e), n), M[e] = r, L.push(e);
-		continue;
-	}
-	R.push(e), e in M || (M[e] = "");
+	let i = T(n);
+	i === r ? E[e] = r : b || P(e, i) ? (t(c(v, e), n), E[e] = r, j.push(e)) : (M.push(e), e in E || (E[e] = ""));
 }
-j(M);
-var V = (e) => e.replace(/\.json$/, "");
-I.length > 0 && console.log(`Added ${I.length} personality file(s): ${I.map(V).join(", ")}`), L.length > 0 && console.log(`Updated ${L.length} unmodified personality file(s): ${L.map(V).join(", ")}`), I.length === 0 && L.length === 0 && console.log(`Personalities up to date in ${w}`), R.length > 0 && console.log(`Kept your edited version of: ${R.map(V).join(", ")}. A newer bundled version exists; overwrite with --force.`), z.length > 0 && console.log(`Left ${z.length} previously removed personality file(s) alone. Re-add them with: node dist/install.mjs --force`);
-//#endregion
+{
+	r(m(), { recursive: !0 });
+	let e = Object.fromEntries(Object.entries(E).sort(([e], [t]) => e.localeCompare(t)));
+	o(S, `${JSON.stringify({
+		version: 2,
+		files: e
+	}, null, 2)}
+`);
+}
+var F = (e) => e.replace(/\.json$/, "");
+A.length > 0 && console.log(`Added ${A.length} personality file(s): ${A.map(F).join(", ")}`), j.length > 0 && console.log(`Updated ${j.length} unmodified personality file(s): ${j.map(F).join(", ")}`), A.length === 0 && j.length === 0 && console.log(`Personalities up to date in ${x}`), M.length > 0 && console.log(`Kept your edited version of: ${M.map(F).join(", ")}. A newer bundled version exists; overwrite with --force.`), N.length > 0 && console.log(`Left ${N.length} previously removed personality file(s) alone. Re-add them with: node dist/install.mjs --force`);
